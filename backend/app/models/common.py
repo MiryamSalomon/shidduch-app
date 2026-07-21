@@ -33,8 +33,8 @@ from enum import Enum
 from typing import Annotated, Any
 
 from bson import ObjectId
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
-
+#from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PlainSerializer, WithJsonSchema
 
 # =============================================================================
 # ObjectId Handling
@@ -67,7 +67,13 @@ def _validate_object_id(value: Any) -> ObjectId:
 # Annotated type that Pydantic uses for validation and serialisation.
 # - BeforeValidator runs _validate_object_id before Pydantic's own checks.
 # - In JSON output, ObjectIds are serialised as plain strings (24-char hex).
-PyObjectId = Annotated[ObjectId, BeforeValidator(_validate_object_id)]
+#PyObjectId = Annotated[ObjectId, BeforeValidator(_validate_object_id)]
+PyObjectId = Annotated[
+    ObjectId,
+    BeforeValidator(_validate_object_id),
+    PlainSerializer(lambda x: str(x), return_type=str),
+    WithJsonSchema({"type": "string"}, mode="serialization"),
+]
 
 
 # =============================================================================
