@@ -9,7 +9,8 @@
 [![React](https://img.shields.io/badge/React_18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://mongodb.com/atlas)
-[![OpenAI](https://img.shields.io/badge/OpenAI_GPT--4o-412991?style=for-the-badge&logo=openai&logoColor=white)](https://openai.com)
+[![OpenAI](https://img.shields.io/badge/OpenAI_Embeddings-412991?style=for-the-badge&logo=openai&logoColor=white)](https://openai.com)
+[![Anthropic](https://img.shields.io/badge/Claude_Sonnet_4.6-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://anthropic.com)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
 <br/>
@@ -46,7 +47,7 @@
 ### 🤖 AI Matching Pipeline
 - **Step 1** — OpenAI `text-embedding-3-large` (3072-dim) embeds each profile
 - **Step 2** — Cosine similarity ranks the best opposite-gender candidates
-- **Step 3** — `gpt-4o-mini` scores each pair (0–10) with a bilingual explanation
+- **Step 3** — `claude-sonnet-4-6` scores each pair (0–10) against a configurable matching-criteria skill set, with a bilingual explanation
 - **Step 4** — Results upserted preserving any human status updates
 
 </td>
@@ -87,7 +88,7 @@
 - **58 passing tests** (pytest-asyncio)
 - Covers: auth, full CRUD, filters, pagination, soft-delete, embeddings
 - In-memory MongoDB mock — no Atlas needed to run tests
-- Mocked OpenAI calls — no API cost for tests
+- Mocked OpenAI + Anthropic calls — no API cost for tests
 
 </td>
 </tr>
@@ -109,7 +110,9 @@ shidduch-app/
 │   │   ├── routers/                # REST endpoints   (auth · candidates · suggestions · match_run)
 │   │   └── services/
 │   │       ├── embeddings.py       # Hash-based OpenAI embedding cache
-│   │       └── matcher.py          # Full AI pipeline: embed → cosine → GPT rerank → upsert
+│   │       ├── matching_criteria.py # Loads matchmaking rules from skills/
+│   │       └── matcher.py          # Full AI pipeline: embed → cosine → Claude rerank → upsert
+│   ├── skills/                     # Numbered matching-criteria rule files (01_community.md … 10_scoring.md)
 │   ├── tests/                      # 58 pytest-asyncio tests
 │   └── scripts/                    # DB seeding utilities
 │
@@ -137,7 +140,8 @@ shidduch-app/
 | Python | 3.11+ |
 | Node.js | 18+ |
 | MongoDB Atlas | Free tier |
-| OpenAI API key | Any plan |
+| OpenAI API key | Any plan (embeddings) |
+| Anthropic API key | Any plan (match reranking) |
 
 ### 1 · Backend
 
@@ -153,7 +157,7 @@ pip install -e ".[dev]"
 
 # Configure environment
 cp .env.example .env
-# → Fill in MONGODB_URI, JWT_SECRET, OPENAI_API_KEY
+# → Fill in MONGODB_URI, JWT_SECRET, OPENAI_API_KEY, ANTHROPIC_API_KEY
 
 # Start the server
 uvicorn app.main:app --reload --port 8000
@@ -219,7 +223,9 @@ No Atlas connection required — all tests use an in-memory MongoDB mock.
 |---|---|
 | `MONGODB_URI` | MongoDB Atlas connection string |
 | `JWT_SECRET` | Random secret for signing tokens |
-| `OPENAI_API_KEY` | OpenAI API key (embeddings + GPT reranking) |
+| `OPENAI_API_KEY` | OpenAI API key (profile/preference embeddings) |
+| `ANTHROPIC_API_KEY` | Anthropic API key (Claude match reranking) |
+| `ANTHROPIC_RERANK_MODEL` | Claude model for reranking (default `claude-sonnet-4-6`) |
 | `CORS_ORIGINS` | Comma-separated allowed origins |
 
 ---
