@@ -30,6 +30,7 @@ from slowapi.errors import RateLimitExceeded
 
 from app.config import get_settings
 from app.db import close_db, connect_db, ping_db
+from app.logging_config import setup_logging
 from app.limiter import limiter
 from app.routers import auth, candidates, match_run, matchmakers, suggestions
 
@@ -83,6 +84,7 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 # ---------------------------------------------------------------------------
 
 settings = get_settings()
+setup_logging(log_level=settings.log_level)
 
 app.add_middleware(
     CORSMiddleware,

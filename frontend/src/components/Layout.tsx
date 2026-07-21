@@ -10,8 +10,8 @@ function SidebarLink({ to, label }: { to: string; label: string }) {
       className={({ isActive }) =>
         `block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
           isActive
-            ? 'bg-blue-50 text-blue-700'
-            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+            ? 'bg-rose-50 text-rose-700'
+            : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
         }`
       }
     >
@@ -35,13 +35,22 @@ export default function Layout() {
   ]
 
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden">
+    <div className="flex h-screen bg-slate-50 overflow-hidden">
+
       {/* Sidebar */}
-      <aside className="w-56 shrink-0 bg-white border-r border-gray-200 flex flex-col">
+      <aside className="w-56 shrink-0 bg-white border-r border-slate-100 flex flex-col">
+
         {/* Brand */}
-        <div className="px-5 py-4 border-b border-gray-100">
-          <p className="text-base font-bold text-gray-900">{t('nav.brand')}</p>
-          <p className="text-xs text-gray-400 mt-0.5">{t('nav.matchmaking_system')}</p>
+        <div className="px-4 py-4 border-b border-slate-100 flex items-center gap-2.5">
+          <div className="w-7 h-7 bg-rose-500 rounded-lg flex items-center justify-center shrink-0 shadow-sm shadow-rose-200">
+            <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <div>
+            <p className="text-sm font-bold text-slate-900 leading-none">{t('nav.brand')}</p>
+            <p className="text-[10px] text-slate-400 mt-0.5 leading-none">{t('nav.matchmaking_system')}</p>
+          </div>
         </div>
 
         {/* Nav */}
@@ -53,7 +62,7 @@ export default function Layout() {
           {user?.role === 'admin' && (
             <>
               <div className="pt-4 pb-1 px-3">
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
                   {t('nav.admin_section')}
                 </p>
               </div>
@@ -65,27 +74,36 @@ export default function Layout() {
         </nav>
 
         {/* User footer */}
-        <div className="px-4 py-3 border-t border-gray-100">
-          <p className="text-sm font-medium text-gray-800 truncate">{user?.display_name}</p>
-          <div className="flex items-center justify-between mt-0.5">
-            <p className="text-xs text-gray-400 capitalize">{user?.role}</p>
+        <div className="px-4 py-3 border-t border-slate-100">
+          <div className="flex items-center gap-2.5 mb-1.5">
+            <div className="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+              <span className="text-[10px] font-bold text-rose-600">
+                {user?.display_name?.charAt(0).toUpperCase()}
+              </span>
+            </div>
+            <p className="text-sm font-medium text-slate-800 truncate">{user?.display_name}</p>
+          </div>
+          <div className="flex items-center justify-between ltr:pl-8 rtl:pr-8">
+            <p className="text-xs text-slate-400 capitalize">{user?.role}</p>
             <div className="flex items-center gap-2">
               <LanguageSwitcher />
               <button
                 onClick={logout}
-                className="text-xs text-gray-400 hover:text-gray-700 transition-colors"
+                className="text-xs text-slate-400 hover:text-slate-700 transition-colors"
               >
                 {t('nav.sign_out')}
               </button>
             </div>
           </div>
         </div>
+
       </aside>
 
       {/* Page content */}
       <main className="flex-1 overflow-y-auto">
         <Outlet />
       </main>
+
     </div>
   )
 }
