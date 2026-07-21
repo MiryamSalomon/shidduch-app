@@ -40,7 +40,8 @@ dependencies = [
     "python-multipart>=0.0.9",    # Required by FastAPI for form data (login forms)
 
     # --- AI / Embeddings ---
-    "openai>=1.40.0",             # Official OpenAI SDK with async client support
+    "openai>=1.40.0",             # Official OpenAI SDK (used for embeddings)
+    "anthropic>=0.30.0",          # Anthropic SDK for Claude reranking
     "tiktoken>=0.7.0",            # Token counting for cost estimation before API calls
 
     # --- HTTP & resilience ---
