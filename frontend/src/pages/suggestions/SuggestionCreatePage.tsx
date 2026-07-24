@@ -43,11 +43,11 @@ function GenderedPicker({
   const placeholder = gender === 'male'
     ? t('suggestions.search_male_placeholder')
     : t('suggestions.search_female_placeholder')
-  const accent = gender === 'male' ? 'focus:ring-blue-500' : 'focus:ring-pink-400'
+  const accent = gender === 'male' ? 'focus:ring-rose-500' : 'focus:ring-pink-400'
 
   return (
     <div ref={ref} className="relative">
-      <label className="block text-xs font-medium text-gray-500 mb-1">
+      <label className="block text-xs font-medium text-slate-500 mb-1">
         {label} <span className="text-red-500">*</span>
       </label>
       <input
@@ -60,10 +60,10 @@ function GenderedPicker({
           if (!e.target.value) onChange(null)
         }}
         onFocus={() => setOpen(true)}
-        className={`w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 ${accent}`}
+        className={`w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 ${accent}`}
       />
       {value && (
-        <div className="mt-1 px-3 py-2 bg-gray-50 rounded-lg text-xs text-gray-500">
+        <div className="mt-1 px-3 py-2 bg-slate-50 rounded-lg text-xs text-slate-500">
           Age {value.age} · {value.city} · {value.current_institution}
           {!value.has_embeddings && (
             <span className="ml-2 text-yellow-600">{t('suggestions.no_embeddings_warning')}</span>
@@ -71,16 +71,16 @@ function GenderedPicker({
         </div>
       )}
       {open && results.length > 0 && !value && (
-        <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded-lg
+        <ul className="absolute z-10 mt-1 w-full bg-white border border-slate-200 rounded-lg
                        shadow-lg overflow-hidden">
           {results.map((c) => (
             <li
               key={c.id}
               onMouseDown={() => { onChange(c); setQuery(''); setOpen(false) }}
-              className="px-3 py-2 text-sm cursor-pointer hover:bg-gray-50 flex items-center justify-between"
+              className="px-3 py-2 text-sm cursor-pointer hover:bg-slate-50 flex items-center justify-between"
             >
               <span className="font-medium">{c.first_name} {c.last_name}</span>
-              <span className="text-xs text-gray-400">age {c.age} · {c.city}</span>
+              <span className="text-xs text-slate-400">age {c.age} · {c.city}</span>
             </li>
           ))}
         </ul>
@@ -128,21 +128,21 @@ export default function SuggestionCreatePage() {
       <div className="mb-6">
         <button
           onClick={() => navigate('/suggestions')}
-          className="text-xs text-gray-400 hover:text-gray-600 mb-2 block transition-colors"
+          className="text-xs text-slate-400 hover:text-slate-600 mb-2 block transition-colors"
         >
           {t('common.back_arrow')} {t('suggestions.back')}
         </button>
-        <h1 className="text-xl font-bold text-gray-900">{t('suggestions.create_title')}</h1>
-        <p className="text-sm text-gray-500 mt-0.5">{t('suggestions.create_subtitle')}</p>
+        <h1 className="text-xl font-bold text-slate-900">{t('suggestions.create_title')}</h1>
+        <p className="text-sm text-slate-500 mt-0.5">{t('suggestions.create_subtitle')}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
           <GenderedPicker gender="male" value={male} onChange={setMale} />
           <GenderedPicker gender="female" value={female} onChange={setFemale} />
 
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">
+            <label className="block text-xs font-medium text-slate-500 mb-1">
               {t('suggestions.note_label')}
             </label>
             <textarea
@@ -150,8 +150,8 @@ export default function SuggestionCreatePage() {
               onChange={(e) => setNote(e.target.value)}
               placeholder={t('suggestions.note_placeholder_create')}
               rows={3}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm resize-none
-                         focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm resize-none
+                         focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
           </div>
         </div>
@@ -162,16 +162,16 @@ export default function SuggestionCreatePage() {
           <button
             type="button"
             onClick={() => navigate('/suggestions')}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300
-                       rounded-lg hover:bg-gray-50 transition-colors"
+            className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300
+                       rounded-lg hover:bg-slate-50 transition-colors"
           >
             {t('common.cancel')}
           </button>
           <button
             type="submit"
             disabled={!canSubmit}
-            className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg
-                       hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            className="px-4 py-2 text-sm font-medium text-white bg-rose-600 rounded-lg
+                       hover:bg-rose-700 disabled:opacity-50 transition-colors"
           >
             {isSubmitting ? t('suggestions.creating') : t('suggestions.create_btn')}
           </button>

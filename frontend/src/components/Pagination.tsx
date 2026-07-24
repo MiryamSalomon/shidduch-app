@@ -14,8 +14,8 @@ export default function Pagination({ page, totalPages, total, pageSize, onPageCh
   const end = Math.min(page * pageSize, total)
 
   return (
-    <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 bg-white">
-      <p className="text-sm text-gray-500">
+    <div className="flex items-center justify-between px-4 py-3 border-t border-slate-100 bg-white">
+      <p className="text-sm text-slate-500">
         {total === 0
           ? t('pagination.no_results')
           : t('pagination.showing', { start, end, total })
@@ -25,20 +25,20 @@ export default function Pagination({ page, totalPages, total, pageSize, onPageCh
         <button
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg
-                     hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed
+          className="px-3 py-1.5 text-sm border border-slate-200 rounded-lg
+                     hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed
                      transition-colors"
         >
           {t('pagination.prev')}
         </button>
-        <span className="text-sm text-gray-600 min-w-[4rem] text-center">
+        <span className="text-sm text-slate-600 min-w-[4rem] text-center">
           {page} / {totalPages}
         </span>
         <button
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg
-                     hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed
+          className="px-3 py-1.5 text-sm border border-slate-200 rounded-lg
+                     hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed
                      transition-colors"
         >
           {t('pagination.next')}

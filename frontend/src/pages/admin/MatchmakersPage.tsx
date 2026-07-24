@@ -19,7 +19,7 @@ const PAGE_SIZE = 20
 function RoleBadge({ role }: { role: MatchmakerRole }) {
   return role === 'admin'
     ? <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">Admin</span>
-    : <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">Matchmaker</span>
+    : <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Matchmaker</span>
 }
 
 // ─── Modal ────────────────────────────────────────────────────────────────────
@@ -40,13 +40,13 @@ type EditForm = {
 }
 
 const inputCls =
-  'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500'
+  'w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500'
 const selectCls =
-  'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+  'w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white'
 
 function Label({ children, required }: { children: React.ReactNode; required?: boolean }) {
   return (
-    <label className="block text-xs font-medium text-gray-500 mb-1">
+    <label className="block text-xs font-medium text-slate-500 mb-1">
       {children}{required && <span className="text-red-500 ml-0.5">*</span>}
     </label>
   )
@@ -96,7 +96,7 @@ function CreateModal({
       <ModalBackdrop onClose={onClose} />
       <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
         <div className="relative bg-white rounded-xl shadow-lg p-6 w-full max-w-md">
-          <h3 className="text-base font-semibold text-gray-900 mb-5">{t('admin.create_title')}</h3>
+          <h3 className="text-base font-semibold text-slate-900 mb-5">{t('admin.create_title')}</h3>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -140,11 +140,11 @@ function CreateModal({
 
             <div className="flex justify-end gap-3 pt-2">
               <button type="button" onClick={onClose}
-                className="px-4 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                className="px-4 py-2 text-sm font-medium text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
                 {t('common.cancel')}
               </button>
               <button type="submit" disabled={isSubmitting}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors">
+                className="px-4 py-2 text-sm font-medium text-white bg-rose-600 rounded-lg hover:bg-rose-700 disabled:opacity-50 transition-colors">
                 {isSubmitting ? t('admin.creating') : t('common.create')}
               </button>
             </div>
@@ -198,8 +198,8 @@ function EditModal({
       <ModalBackdrop onClose={onClose} />
       <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
         <div className="relative bg-white rounded-xl shadow-lg p-6 w-full max-w-md">
-          <h3 className="text-base font-semibold text-gray-900 mb-1">{t('admin.edit_title')}</h3>
-          <p className="text-sm text-gray-400 mb-5 font-mono">{matchmaker.username}</p>
+          <h3 className="text-base font-semibold text-slate-900 mb-1">{t('admin.edit_title')}</h3>
+          <p className="text-sm text-slate-400 mb-5 font-mono">{matchmaker.username}</p>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
               <Label required>{t('admin.field_display_name')}</Label>
@@ -234,11 +234,11 @@ function EditModal({
 
             <div className="flex justify-end gap-3 pt-2">
               <button type="button" onClick={onClose}
-                className="px-4 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                className="px-4 py-2 text-sm font-medium text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
                 {t('common.cancel')}
               </button>
               <button type="submit" disabled={isSubmitting}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors">
+                className="px-4 py-2 text-sm font-medium text-white bg-rose-600 rounded-lg hover:bg-rose-700 disabled:opacity-50 transition-colors">
                 {isSubmitting ? t('admin.saving') : t('common.save_changes')}
               </button>
             </div>
@@ -310,62 +310,62 @@ export default function MatchmakersPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">{t('admin.title')}</h1>
-          <p className="text-sm text-gray-500 mt-0.5">{t('admin.total', { count: total })}</p>
+          <h1 className="text-xl font-bold text-slate-900">{t('admin.title')}</h1>
+          <p className="text-sm text-slate-500 mt-0.5">{t('admin.total', { count: total })}</p>
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg
-                     hover:bg-blue-700 transition-colors"
+          className="px-4 py-2 bg-rose-600 text-white text-sm font-medium rounded-lg
+                     hover:bg-rose-700 transition-colors"
         >
           {t('admin.new_btn')}
         </button>
       </div>
 
       {/* Table */}
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         {error ? (
           <div className="p-6 text-center text-sm text-red-600">{error}</div>
         ) : isLoading ? (
           <div className="p-8 text-center">
-            <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600" />
+            <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-rose-600" />
           </div>
         ) : items.length === 0 ? (
-          <div className="p-8 text-center text-sm text-gray-400">{t('admin.no_results')}</div>
+          <div className="p-8 text-center text-sm text-slate-400">{t('admin.no_results')}</div>
         ) : (
           <>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-100 bg-gray-50">
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('admin.col_username')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('admin.col_display_name')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('admin.col_email')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('admin.col_role')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('admin.col_status')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('admin.col_last_login')}</th>
+                  <tr className="border-b border-slate-100 bg-slate-50">
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('admin.col_username')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('admin.col_display_name')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('admin.col_email')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('admin.col_role')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('admin.col_status')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('admin.col_last_login')}</th>
                     <th className="px-4 py-3" />
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody className="divide-y divide-slate-50">
                   {items.map((m) => {
                     const isSelf = m.id === user?.id
                     return (
-                      <tr key={m.id} className={`transition-colors ${m.is_active ? 'hover:bg-gray-50' : 'bg-gray-50 opacity-60'}`}>
-                        <td className="px-4 py-3 font-mono text-xs text-gray-700">
+                      <tr key={m.id} className={`transition-colors ${m.is_active ? 'hover:bg-slate-50' : 'bg-slate-50 opacity-60'}`}>
+                        <td className="px-4 py-3 font-mono text-xs text-slate-700">
                           {m.username}
-                          {isSelf && <span className="ml-2 text-blue-500 text-xs font-sans">{t('admin.you')}</span>}
+                          {isSelf && <span className="ml-2 text-rose-500 text-xs font-sans">{t('admin.you')}</span>}
                         </td>
-                        <td className="px-4 py-3 font-medium text-gray-900">{m.display_name}</td>
-                        <td className="px-4 py-3 text-gray-500">{m.email ?? '—'}</td>
+                        <td className="px-4 py-3 font-medium text-slate-900">{m.display_name}</td>
+                        <td className="px-4 py-3 text-slate-500">{m.email ?? '—'}</td>
                         <td className="px-4 py-3"><RoleBadge role={m.role} /></td>
                         <td className="px-4 py-3">
                           {m.is_active
                             ? <span className="text-xs text-green-600 font-medium">{t('admin.status_active')}</span>
-                            : <span className="text-xs text-gray-400">{t('admin.status_inactive')}</span>
+                            : <span className="text-xs text-slate-400">{t('admin.status_inactive')}</span>
                           }
                         </td>
-                        <td className="px-4 py-3 text-xs text-gray-400">
+                        <td className="px-4 py-3 text-xs text-slate-400">
                           {m.last_login_at
                             ? new Date(m.last_login_at).toLocaleDateString()
                             : t('admin.last_login_never')
@@ -375,7 +375,7 @@ export default function MatchmakersPage() {
                           <div className="flex items-center gap-2 justify-end">
                             <button
                               onClick={() => setEditTarget(m)}
-                              className="text-xs text-blue-600 hover:text-blue-800 font-medium transition-colors"
+                              className="text-xs text-rose-600 hover:text-rose-800 font-medium transition-colors"
                             >
                               {t('common.edit')}
                             </button>

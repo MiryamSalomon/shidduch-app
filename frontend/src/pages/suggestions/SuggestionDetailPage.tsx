@@ -24,15 +24,15 @@ function CandidateCard({ candidate }: { candidate: Candidate }) {
   return (
     <div
       onClick={() => navigate(`/candidates/${candidate.id}`)}
-      className="flex-1 border border-gray-200 rounded-xl p-4 cursor-pointer hover:bg-gray-50 transition-colors"
+      className="flex-1 border border-slate-200 rounded-xl p-4 cursor-pointer hover:bg-slate-50 transition-colors"
     >
       <div className="flex items-center gap-2 mb-2">
-        <p className="font-semibold text-gray-900">
+        <p className="font-semibold text-slate-900">
           {candidate.first_name} {candidate.last_name}
         </p>
         <GenderBadge gender={candidate.gender} />
       </div>
-      <div className="space-y-0.5 text-xs text-gray-500">
+      <div className="space-y-0.5 text-xs text-slate-500">
         <p>Age {candidate.age} · {candidate.city}</p>
         <p>{t(`badges.community.${candidate.community}`)}</p>
         <p>{candidate.education.current_institution}</p>
@@ -45,14 +45,14 @@ function ScoreRow({ label, value }: { label: string; value: number | null }) {
   if (value == null) return null
   return (
     <div className="flex items-center gap-3">
-      <span className="text-xs text-gray-400 w-24">{label}</span>
-      <div className="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden">
+      <span className="text-xs text-slate-400 w-24">{label}</span>
+      <div className="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
         <div
-          className="bg-blue-500 h-2 rounded-full transition-all"
+          className="bg-rose-500 h-2 rounded-full transition-all"
           style={{ width: `${Math.min(100, value <= 1 ? value * 100 : value * 10)}%` }}
         />
       </div>
-      <span className="text-xs font-mono text-gray-700 w-10 text-right">
+      <span className="text-xs font-mono text-slate-700 w-10 text-right">
         {value.toFixed(value <= 1 ? 2 : 1)}
       </span>
     </div>
@@ -134,7 +134,7 @@ export default function SuggestionDetailPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600" />
+        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-rose-600" />
       </div>
     )
   }
@@ -151,13 +151,13 @@ export default function SuggestionDetailPage() {
       <div className="mb-6">
         <button
           onClick={() => navigate('/suggestions')}
-          className="text-xs text-gray-400 hover:text-gray-600 mb-3 block transition-colors"
+          className="text-xs text-slate-400 hover:text-slate-600 mb-3 block transition-colors"
         >
           {t('common.back_arrow')} {t('suggestions.back')}
         </button>
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-xl font-bold text-gray-900">{t('suggestions.title_detail')}</h1>
+            <h1 className="text-xl font-bold text-slate-900">{t('suggestions.title_detail')}</h1>
             <SuggestionSourceBadge source={suggestion.source} />
             <SuggestionStatusBadge status={suggestion.status} />
           </div>
@@ -177,14 +177,14 @@ export default function SuggestionDetailPage() {
         {/* Candidate pair */}
         <div className="flex gap-3">
           {male && <CandidateCard candidate={male} />}
-          <div className="flex items-center text-gray-300 text-xl font-light self-center">×</div>
+          <div className="flex items-center text-slate-300 text-xl font-light self-center">×</div>
           {female && <CandidateCard candidate={female} />}
         </div>
 
         {/* AI Scores */}
         {hasAiData && (
-          <div className="bg-white border border-gray-200 rounded-xl p-5">
-            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
+          <div className="bg-white border border-slate-200 rounded-xl p-5">
+            <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">
               {t('suggestions.ai_scores')}
             </h2>
             <div className="space-y-3">
@@ -195,15 +195,15 @@ export default function SuggestionDetailPage() {
             {suggestion.rerank_explanation_en && (
               <div className="mt-4 space-y-3">
                 <div>
-                  <p className="text-xs text-gray-400 mb-1">{t('suggestions.explanation')}</p>
-                  <p className="text-sm text-gray-700 leading-relaxed">
+                  <p className="text-xs text-slate-400 mb-1">{t('suggestions.explanation')}</p>
+                  <p className="text-sm text-slate-700 leading-relaxed">
                     {suggestion.rerank_explanation_en}
                   </p>
                 </div>
                 {suggestion.rerank_explanation_he && (
                   <div>
-                    <p className="text-xs text-gray-400 mb-1">הסבר</p>
-                    <p className="text-sm text-gray-700 leading-relaxed text-right" dir="rtl">
+                    <p className="text-xs text-slate-400 mb-1">הסבר</p>
+                    <p className="text-sm text-slate-700 leading-relaxed text-right" dir="rtl">
                       {suggestion.rerank_explanation_he}
                     </p>
                   </div>
@@ -212,7 +212,7 @@ export default function SuggestionDetailPage() {
             )}
 
             {suggestion.model_versions && (
-              <p className="mt-3 text-xs text-gray-300 font-mono">
+              <p className="mt-3 text-xs text-slate-300 font-mono">
                 {suggestion.model_versions.embedding} · {suggestion.model_versions.rerank}
               </p>
             )}
@@ -220,16 +220,16 @@ export default function SuggestionDetailPage() {
         )}
 
         {/* Status update */}
-        <div className="bg-white border border-gray-200 rounded-xl p-5">
-          <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-5">
+          <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">
             {t('suggestions.update_status')}
           </h2>
           <div className="space-y-3">
             <select
               value={newStatus}
               onChange={(e) => setNewStatus(e.target.value as SuggestionStatus)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm
-                         focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm
+                         focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white"
             >
               {STATUS_OPTIONS.map((s) => (
                 <option key={s} value={s}>{t(`badges.suggestion_status.${s}`)}</option>
@@ -240,15 +240,15 @@ export default function SuggestionDetailPage() {
               onChange={(e) => setNote(e.target.value)}
               placeholder={t('suggestions.note_placeholder')}
               rows={2}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm resize-none
-                         focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm resize-none
+                         focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
             {updateError && <p className="text-xs text-red-600">{updateError}</p>}
             <button
               onClick={handleStatusUpdate}
               disabled={isUpdating || (newStatus === suggestion.status && !note.trim())}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg
-                         hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className="px-4 py-2 text-sm font-medium text-white bg-rose-600 rounded-lg
+                         hover:bg-rose-700 disabled:opacity-50 transition-colors"
             >
               {isUpdating ? t('suggestions.saving') : t('suggestions.save_update')}
             </button>
@@ -257,22 +257,22 @@ export default function SuggestionDetailPage() {
 
         {/* History timeline */}
         {suggestion.history.length > 0 && (
-          <div className="bg-white border border-gray-200 rounded-xl p-5">
-            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
+          <div className="bg-white border border-slate-200 rounded-xl p-5">
+            <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">
               {t('suggestions.history')}
             </h2>
-            <ol className="relative border-l border-gray-100 space-y-4 ml-2">
+            <ol className="relative border-l border-slate-100 space-y-4 ml-2">
               {[...suggestion.history].reverse().map((entry, i) => (
                 <li key={i} className="ml-4">
-                  <div className="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border-2 border-white bg-gray-300" />
+                  <div className="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border-2 border-white bg-slate-300" />
                   <div className="flex items-center gap-2 mb-0.5">
                     <SuggestionStatusBadge status={entry.status} />
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-slate-400">
                       {new Date(entry.at).toLocaleString()}
                     </span>
                   </div>
                   {entry.note && (
-                    <p className="text-sm text-gray-600 mt-1">{entry.note}</p>
+                    <p className="text-sm text-slate-600 mt-1">{entry.note}</p>
                   )}
                 </li>
               ))}
@@ -281,7 +281,7 @@ export default function SuggestionDetailPage() {
         )}
 
         {/* Meta */}
-        <p className="text-xs text-gray-400 text-right">
+        <p className="text-xs text-slate-400 text-right">
           Created {new Date(suggestion.created_at).toLocaleDateString()} ·{' '}
           Updated {new Date(suggestion.updated_at).toLocaleDateString()}
         </p>
