@@ -7,8 +7,8 @@ export default function LanguageSwitcher() {
   return (
     <button
       onClick={() => i18n.changeLanguage(isHe ? 'en' : 'he')}
-      className="text-xs font-medium text-gray-400 hover:text-gray-700 transition-colors
-                 px-2 py-1 rounded border border-gray-200 hover:border-gray-300"
+      className="text-xs font-medium text-slate-400 hover:text-slate-700 transition-colors
+                 px-2 py-1 rounded border border-slate-200 hover:border-slate-300"
       title={isHe ? 'Switch to English' : 'עבור לעברית'}
     >
       {isHe ? 'EN' : 'עב'}

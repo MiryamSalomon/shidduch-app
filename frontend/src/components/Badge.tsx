@@ -9,7 +9,7 @@ const colorClasses: Record<Color, string> = {
   blue:   'bg-blue-100 text-blue-800',
   purple: 'bg-purple-100 text-purple-800',
   pink:   'bg-pink-100 text-pink-800',
-  gray:   'bg-gray-100 text-gray-600',
+  gray:   'bg-slate-100 text-slate-600',
   orange: 'bg-orange-100 text-orange-800',
   indigo: 'bg-indigo-100 text-indigo-800',
 }

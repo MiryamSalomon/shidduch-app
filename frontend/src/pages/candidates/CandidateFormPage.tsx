@@ -109,17 +109,17 @@ function parseBool(s: BoolStr): boolean | null {
 // ─── UI helpers ───────────────────────────────────────────────────────────────
 
 const inputCls =
-  'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+  'w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white'
 
 const selectCls =
-  'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+  'w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white'
 
 const textareaCls =
-  'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none'
+  'w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 resize-none'
 
 function Label({ children, required }: { children: React.ReactNode; required?: boolean }) {
   return (
-    <label className="block text-xs font-medium text-gray-500 mb-1">
+    <label className="block text-xs font-medium text-slate-500 mb-1">
       {children}{required && <span className="text-red-500 ms-0.5">*</span>}
     </label>
   )
@@ -131,8 +131,8 @@ function ErrorMsg({ msg }: { msg?: string }) {
 
 function FormSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-5">
-      <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">{title}</h2>
+    <div className="bg-white border border-slate-200 rounded-xl p-5">
+      <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">{title}</h2>
       {children}
     </div>
   )
@@ -140,8 +140,8 @@ function FormSection({ title, children }: { title: string; children: React.React
 
 function SubSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mt-5 pt-4 border-t border-gray-100">
-      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">{title}</h3>
+    <div className="mt-5 pt-4 border-t border-slate-100">
+      <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">{title}</h3>
       {children}
     </div>
   )
@@ -152,7 +152,7 @@ function AddBtn({ onClick, label }: { onClick: () => void; label: string }) {
     <button
       type="button"
       onClick={onClick}
-      className="text-xs text-blue-600 hover:text-blue-800 transition-colors"
+      className="text-xs text-rose-600 hover:text-rose-800 transition-colors"
     >
       {label}
     </button>
@@ -164,7 +164,7 @@ function RemoveBtn({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="text-gray-300 hover:text-red-500 transition-colors px-1 flex-shrink-0 leading-none text-base"
+      className="text-slate-300 hover:text-red-500 transition-colors px-1 flex-shrink-0 leading-none text-base"
       title="Remove"
     >
       ✕
@@ -392,7 +392,7 @@ export default function CandidateFormPage() {
   if (isLoadingData) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600" />
+        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-rose-600" />
       </div>
     )
   }
@@ -409,11 +409,11 @@ export default function CandidateFormPage() {
         <button
           type="button"
           onClick={() => navigate(isEdit && id ? `/candidates/${id}` : '/candidates')}
-          className="text-xs text-gray-400 hover:text-gray-600 mb-2 transition-colors block"
+          className="text-xs text-slate-400 hover:text-slate-600 mb-2 transition-colors block"
         >
           {t('common.back_arrow')} {t('candidates.back')}
         </button>
-        <h1 className="text-xl font-bold text-gray-900">
+        <h1 className="text-xl font-bold text-slate-900">
           {isEdit ? t('candidates.form_title_edit') : t('candidates.form_title_create')}
         </h1>
       </div>
@@ -672,7 +672,7 @@ export default function CandidateFormPage() {
             <Label>{t('candidates.jobs')}</Label>
             <div className="space-y-3">
               {jobs.map((field, i) => (
-                <div key={field.id} className="border border-gray-100 rounded-lg p-3 bg-gray-50 relative">
+                <div key={field.id} className="border border-slate-100 rounded-lg p-3 bg-slate-50 relative">
                   <RemoveBtn onClick={() => removeJob(i)} />
                   <div className="grid grid-cols-2 gap-3 mb-2">
                     <div>
@@ -853,7 +853,7 @@ export default function CandidateFormPage() {
               {siblings.map((field, i) => {
                 const isMarried = watchedSiblings?.[i]?.marital_status === 'married'
                 return (
-                  <div key={field.id} className="border border-gray-100 rounded-lg p-3 bg-gray-50">
+                  <div key={field.id} className="border border-slate-100 rounded-lg p-3 bg-slate-50">
                     {/* Main row */}
                     <div className="grid grid-cols-4 gap-2 items-end mb-2">
                       <div>
@@ -889,7 +889,7 @@ export default function CandidateFormPage() {
                     </div>
                     {/* Spouse fields — shown when married */}
                     {isMarried && (
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 border-t border-gray-200">
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 border-t border-slate-200">
                         <div>
                           <Label>{t('candidates.sibling_spouse_lastname')}</Label>
                           <input {...register(`siblings.${i}.spouse_lastname`)} className={inputCls} />
@@ -976,16 +976,16 @@ export default function CandidateFormPage() {
             <button
               type="button"
               onClick={() => navigate(isEdit && id ? `/candidates/${id}` : '/candidates')}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300
-                         rounded-lg hover:bg-gray-50 transition-colors"
+              className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300
+                         rounded-lg hover:bg-slate-50 transition-colors"
             >
               {t('common.cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg
-                         hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className="px-4 py-2 text-sm font-medium text-white bg-rose-600 rounded-lg
+                         hover:bg-rose-700 disabled:opacity-50 transition-colors"
             >
               {isSubmitting
                 ? t('candidates.form_submitting')

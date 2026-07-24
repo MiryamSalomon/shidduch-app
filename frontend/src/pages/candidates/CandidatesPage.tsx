@@ -81,20 +81,20 @@ export default function CandidatesPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">{t('candidates.title')}</h1>
-          <p className="text-sm text-gray-500 mt-0.5">{t('candidates.total', { count: total })}</p>
+          <h1 className="text-xl font-bold text-slate-900">{t('candidates.title')}</h1>
+          <p className="text-sm text-slate-500 mt-0.5">{t('candidates.total', { count: total })}</p>
         </div>
         <button
           onClick={() => navigate('/candidates/new')}
-          className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg
-                     hover:bg-blue-700 transition-colors"
+          className="px-4 py-2 bg-rose-600 text-white text-sm font-medium rounded-lg
+                     hover:bg-rose-700 transition-colors"
         >
           {t('candidates.add')}
         </button>
       </div>
 
       {/* Filters */}
-      <div className="bg-white border border-gray-200 rounded-xl p-4 mb-4">
+      <div className="bg-white border border-slate-200 rounded-xl p-4 mb-4">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           {/* Search */}
           <div className="lg:col-span-2">
@@ -103,7 +103,7 @@ export default function CandidatesPage() {
               placeholder={t('candidates.search_placeholder')}
               value={filters.search}
               onChange={(e) => setFilter('search', e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
           </div>
 
@@ -111,7 +111,7 @@ export default function CandidatesPage() {
           <select
             value={filters.gender}
             onChange={(e) => setFilter('gender', e.target.value as Gender | '')}
-            className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
           >
             <option value="">{t('candidates.all_genders')}</option>
             <option value="male">{t('badges.gender.male')}</option>
@@ -122,7 +122,7 @@ export default function CandidatesPage() {
           <select
             value={filters.status}
             onChange={(e) => setFilter('status', e.target.value as CandidateStatus | '')}
-            className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
           >
             <option value="">{t('candidates.all_statuses')}</option>
             <option value="active">{t('badges.candidate_status.active')}</option>
@@ -136,7 +136,7 @@ export default function CandidatesPage() {
           <select
             value={filters.community}
             onChange={(e) => setFilter('community', e.target.value as Community | '')}
-            className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
           >
             <option value="">{t('candidates.all_communities')}</option>
             {communityKeys.map((key) => (
@@ -152,16 +152,16 @@ export default function CandidatesPage() {
               min={0} max={120}
               value={filters.age_min}
               onChange={(e) => setFilter('age_min', e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-slate-200 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
-            <span className="text-gray-400 text-sm">–</span>
+            <span className="text-slate-400 text-sm">–</span>
             <input
               type="number"
               placeholder={t('candidates.age_max_placeholder')}
               min={0} max={120}
               value={filters.age_max}
               onChange={(e) => setFilter('age_max', e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-slate-200 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function CandidatesPage() {
         {hasFilters && (
           <button
             onClick={clearFilters}
-            className="mt-3 text-xs text-blue-600 hover:text-blue-800 transition-colors"
+            className="mt-3 text-xs text-rose-600 hover:text-rose-800 transition-colors"
           >
             {t('candidates.clear_filters')}
           </button>
@@ -177,15 +177,15 @@ export default function CandidatesPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         {error ? (
           <div className="p-6 text-center text-sm text-red-600">{error}</div>
         ) : isLoading ? (
           <div className="p-8 text-center">
-            <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600" />
+            <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-rose-600" />
           </div>
         ) : items.length === 0 ? (
-          <div className="p-8 text-center text-sm text-gray-400">
+          <div className="p-8 text-center text-sm text-slate-400">
             {hasFilters ? t('candidates.no_results_filtered') : t('candidates.no_results_empty')}
           </div>
         ) : (
@@ -193,42 +193,42 @@ export default function CandidatesPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-100 bg-gray-50">
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('candidates.col_name')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('candidates.col_gender')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('candidates.col_age')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('candidates.col_city')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('candidates.col_community')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('candidates.col_institution')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('candidates.col_status')}</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500">{t('candidates.col_ai')}</th>
+                  <tr className="border-b border-slate-100 bg-slate-50">
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('candidates.col_name')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('candidates.col_gender')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('candidates.col_age')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('candidates.col_city')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('candidates.col_community')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('candidates.col_institution')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('candidates.col_status')}</th>
+                    <th className="px-4 py-3 text-left font-medium text-slate-500">{t('candidates.col_ai')}</th>
                     <th className="px-4 py-3" />
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody className="divide-y divide-slate-50">
                   {items.map((c) => (
-                    <tr key={c.id} className="hover:bg-gray-50 transition-colors">
-                      <td className="px-4 py-3 font-medium text-gray-900">
+                    <tr key={c.id} className="hover:bg-slate-50 transition-colors">
+                      <td className="px-4 py-3 font-medium text-slate-900">
                         {c.first_name} {c.last_name}
                       </td>
                       <td className="px-4 py-3"><GenderBadge gender={c.gender} /></td>
-                      <td className="px-4 py-3 text-gray-600">{c.age}</td>
-                      <td className="px-4 py-3 text-gray-600">{c.city}</td>
+                      <td className="px-4 py-3 text-slate-600">{c.age}</td>
+                      <td className="px-4 py-3 text-slate-600">{c.city}</td>
                       <td className="px-4 py-3"><CommunityBadge community={c.community} /></td>
-                      <td className="px-4 py-3 text-gray-600 max-w-[160px] truncate">
+                      <td className="px-4 py-3 text-slate-600 max-w-[160px] truncate">
                         {c.current_institution}
                       </td>
                       <td className="px-4 py-3"><CandidateStatusBadge status={c.status} /></td>
                       <td className="px-4 py-3">
                         {c.has_embeddings
                           ? <span className="text-green-600 text-xs font-medium">{t('candidates.ai_ready')}</span>
-                          : <span className="text-gray-400 text-xs">{t('candidates.ai_pending')}</span>
+                          : <span className="text-slate-400 text-xs">{t('candidates.ai_pending')}</span>
                         }
                       </td>
                       <td className="px-4 py-3">
                         <button
                           onClick={() => navigate(`/candidates/${c.id}`)}
-                          className="text-blue-600 hover:text-blue-800 text-xs font-medium transition-colors"
+                          className="text-rose-600 hover:text-rose-800 text-xs font-medium transition-colors"
                         >
                           View {t('common.forward_arrow')}
                         </button>

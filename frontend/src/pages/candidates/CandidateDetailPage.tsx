@@ -14,9 +14,9 @@ function Card({ title, children, accent }: {
   accent?: string
 }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
-      <div className={`px-5 py-3 border-b border-gray-100 ${accent ?? 'bg-gray-50'}`}>
-        <h2 className="text-xs font-bold text-gray-500 uppercase tracking-widest">{title}</h2>
+    <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      <div className={`px-5 py-3 border-b border-slate-100 ${accent ?? 'bg-slate-50'}`}>
+        <h2 className="text-xs font-bold text-slate-500 uppercase tracking-widest">{title}</h2>
       </div>
       <div className="p-5">{children}</div>
     </div>
@@ -27,8 +27,8 @@ function Field({ label, value, wide }: { label: string; value?: React.ReactNode;
   if (value == null || value === '' || value === false) return null
   return (
     <div className={wide ? 'col-span-2' : ''}>
-      <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">{label}</p>
-      <p className="text-sm text-gray-900 leading-snug">{value}</p>
+      <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">{label}</p>
+      <p className="text-sm text-slate-900 leading-snug">{value}</p>
     </div>
   )
 }
@@ -38,8 +38,8 @@ function BoolField({ label, value }: { label: string; value: boolean | null | un
   if (value == null) return null
   return (
     <div>
-      <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">{label}</p>
-      <p className={`text-sm font-medium ${value ? 'text-green-700' : 'text-gray-400'}`}>
+      <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">{label}</p>
+      <p className={`text-sm font-medium ${value ? 'text-green-700' : 'text-slate-400'}`}>
         {value ? t('common.yes') : t('common.no')}
       </p>
     </div>
@@ -47,7 +47,7 @@ function BoolField({ label, value }: { label: string; value: boolean | null | un
 }
 
 function Divider() {
-  return <hr className="border-gray-100 my-4" />
+  return <hr className="border-slate-100 my-4" />
 }
 
 // ─── Section sub-components ───────────────────────────────────────────────────
@@ -57,15 +57,15 @@ function JobsDisplay({ jobs }: { jobs: Job[] }) {
   if (!jobs.length) return null
   return (
     <div>
-      <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
         {t('candidates.jobs')}
       </p>
       <div className="space-y-2">
         {jobs.map((job, i) => (
-          <div key={i} className="bg-gray-50 rounded-lg px-3 py-2 text-sm">
-            <span className="font-medium text-gray-900">{job.title}</span>
-            {job.employer && <span className="text-gray-500"> · {job.employer}</span>}
-            {job.description && <p className="text-gray-500 text-xs mt-0.5">{job.description}</p>}
+          <div key={i} className="bg-slate-50 rounded-lg px-3 py-2 text-sm">
+            <span className="font-medium text-slate-900">{job.title}</span>
+            {job.employer && <span className="text-slate-500"> · {job.employer}</span>}
+            {job.description && <p className="text-slate-500 text-xs mt-0.5">{job.description}</p>}
           </div>
         ))}
       </div>
@@ -75,7 +75,7 @@ function JobsDisplay({ jobs }: { jobs: Job[] }) {
 
 function SiblingsTable({ siblings }: { siblings: Sibling[] }) {
   const { t } = useTranslation()
-  if (!siblings.length) return <p className="text-sm text-gray-400">{t('candidates.no_siblings')}</p>
+  if (!siblings.length) return <p className="text-sm text-slate-400">{t('candidates.no_siblings')}</p>
 
   const hasSpouseData = siblings.some(s => s.marital_status === 'married' && (s.spouse_lastname || s.support_location || s.spouse_study || s.spouse_occupation))
 
@@ -83,37 +83,37 @@ function SiblingsTable({ siblings }: { siblings: Sibling[] }) {
     <div className="overflow-x-auto -mx-1">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-gray-100">
-            <th className="text-left text-[10px] font-semibold text-gray-400 uppercase pb-2 px-1">{t('candidates.siblings_col_relation')}</th>
-            <th className="text-left text-[10px] font-semibold text-gray-400 uppercase pb-2 px-1">{t('candidates.siblings_col_age')}</th>
-            <th className="text-left text-[10px] font-semibold text-gray-400 uppercase pb-2 px-1">{t('candidates.siblings_col_institution')}</th>
-            <th className="text-left text-[10px] font-semibold text-gray-400 uppercase pb-2 px-1">{t('candidates.siblings_col_status')}</th>
+          <tr className="border-b border-slate-100">
+            <th className="text-left text-[10px] font-semibold text-slate-400 uppercase pb-2 px-1">{t('candidates.siblings_col_relation')}</th>
+            <th className="text-left text-[10px] font-semibold text-slate-400 uppercase pb-2 px-1">{t('candidates.siblings_col_age')}</th>
+            <th className="text-left text-[10px] font-semibold text-slate-400 uppercase pb-2 px-1">{t('candidates.siblings_col_institution')}</th>
+            <th className="text-left text-[10px] font-semibold text-slate-400 uppercase pb-2 px-1">{t('candidates.siblings_col_status')}</th>
             {hasSpouseData && <>
-              <th className="text-left text-[10px] font-semibold text-gray-400 uppercase pb-2 px-1">{t('candidates.siblings_col_spouse')}</th>
-              <th className="text-left text-[10px] font-semibold text-gray-400 uppercase pb-2 px-1">{t('candidates.siblings_col_support')}</th>
+              <th className="text-left text-[10px] font-semibold text-slate-400 uppercase pb-2 px-1">{t('candidates.siblings_col_spouse')}</th>
+              <th className="text-left text-[10px] font-semibold text-slate-400 uppercase pb-2 px-1">{t('candidates.siblings_col_support')}</th>
             </>}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-50">
+        <tbody className="divide-y divide-slate-50">
           {siblings.map((s, i) => (
             <tr key={i}>
-              <td className="py-2 px-1 text-gray-900">{t(`common.sibling_relation.${s.relation}`)}</td>
-              <td className="py-2 px-1 text-gray-600">{s.age ?? '—'}</td>
-              <td className="py-2 px-1 text-gray-600 max-w-[160px] truncate">{s.institution ?? '—'}</td>
+              <td className="py-2 px-1 text-slate-900">{t(`common.sibling_relation.${s.relation}`)}</td>
+              <td className="py-2 px-1 text-slate-600">{s.age ?? '—'}</td>
+              <td className="py-2 px-1 text-slate-600 max-w-[160px] truncate">{s.institution ?? '—'}</td>
               <td className="py-2 px-1">
                 {s.marital_status
-                  ? <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${s.marital_status === 'married' ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
+                  ? <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${s.marital_status === 'married' ? 'bg-green-50 text-green-700' : 'bg-slate-100 text-slate-600'}`}>
                       {t(`common.marital_status.${s.marital_status}`)}
                     </span>
-                  : <span className="text-gray-300">—</span>}
+                  : <span className="text-slate-300">—</span>}
               </td>
               {hasSpouseData && <>
-                <td className="py-2 px-1 text-gray-600 text-xs">
+                <td className="py-2 px-1 text-slate-600 text-xs">
                   {s.spouse_lastname && <div>{s.spouse_lastname}</div>}
-                  {s.spouse_study && <div className="text-gray-400">{s.spouse_study}</div>}
-                  {s.spouse_occupation && <div className="text-gray-400">{s.spouse_occupation}</div>}
+                  {s.spouse_study && <div className="text-slate-400">{s.spouse_study}</div>}
+                  {s.spouse_occupation && <div className="text-slate-400">{s.spouse_occupation}</div>}
                 </td>
-                <td className="py-2 px-1 text-gray-600 text-xs">{s.support_location ?? '—'}</td>
+                <td className="py-2 px-1 text-slate-600 text-xs">{s.support_location ?? '—'}</td>
               </>}
             </tr>
           ))}
@@ -128,17 +128,17 @@ function ContactPhonesDisplay({ phones }: { phones: ContactPhone[] }) {
   return (
     <div className="space-y-2">
       {phones.map((p, i) => (
-        <div key={i} className="flex items-center gap-3 py-1.5 border-b border-gray-50 last:border-0">
-          <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-bold shrink-0">
+        <div key={i} className="flex items-center gap-3 py-1.5 border-b border-slate-50 last:border-0">
+          <div className="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-xs font-bold shrink-0">
             {p.name.charAt(0).toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-gray-900">{p.name}</p>
-            {p.relation && <p className="text-xs text-gray-400">{p.relation}</p>}
+            <p className="text-sm font-medium text-slate-900">{p.name}</p>
+            {p.relation && <p className="text-xs text-slate-400">{p.relation}</p>}
           </div>
           <a
             href={`tel:${p.number}`}
-            className="text-sm font-mono text-blue-600 hover:text-blue-800 transition-colors"
+            className="text-sm font-mono text-rose-600 hover:text-rose-800 transition-colors"
           >
             {p.number}
           </a>
@@ -217,7 +217,7 @@ export default function CandidateDetailPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600" />
+        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-rose-600" />
       </div>
     )
   }
@@ -237,19 +237,19 @@ export default function CandidateDetailPage() {
       <div>
         <button
           onClick={() => navigate('/candidates')}
-          className="text-xs text-gray-400 hover:text-gray-600 mb-3 transition-colors block"
+          className="text-xs text-slate-400 hover:text-slate-600 mb-3 transition-colors block"
         >
           {t('common.back_arrow')} {t('candidates.back')}
         </button>
 
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">{fullName}</h1>
+            <h1 className="text-2xl font-bold text-slate-900">{fullName}</h1>
             <div className="flex items-center gap-2 mt-1.5 flex-wrap">
               <GenderBadge gender={candidate.gender} />
               <CandidateStatusBadge status={candidate.status} />
               {candidate.personal_status && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700">
                   {t(`badges.personal_status.${candidate.personal_status}`)}
                 </span>
               )}
@@ -260,30 +260,30 @@ export default function CandidateDetailPage() {
               )}
               {candidate.has_embeddings
                 ? <span className="text-green-600 text-xs font-medium">{t('candidates.ai_ready_label')}</span>
-                : <span className="text-gray-400 text-xs">{t('candidates.ai_pending_label')}</span>
+                : <span className="text-slate-400 text-xs">{t('candidates.ai_pending_label')}</span>
               }
             </div>
           </div>
 
           <div className="flex items-center gap-2 flex-wrap justify-end">
             <button onClick={() => navigate(`/match-run?candidate=${id}`)}
-              className="px-3 py-1.5 text-xs font-medium text-indigo-700 border border-indigo-200 rounded-lg hover:bg-indigo-50 transition-colors">
+              className="px-3 py-1.5 text-xs font-medium text-rose-700 border border-rose-200 rounded-lg hover:bg-rose-50 transition-colors">
               {t('candidates.run_match')}
             </button>
             <button onClick={() => navigate(`/suggestions?candidate_id=${id}`)}
-              className="px-3 py-1.5 text-xs font-medium border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+              className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
               {t('candidates.suggestions_btn')}
             </button>
             <button onClick={handleEmbed} disabled={isEmbedding}
-              className="px-3 py-1.5 text-xs font-medium border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-50 transition-colors">
+              className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors">
               {isEmbedding ? t('candidates.embed_generating') : t('candidates.embed')}
             </button>
             <button onClick={() => navigate(`/candidates/${id}/edit`)}
-              className="px-3 py-1.5 text-xs font-medium border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+              className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
               {t('common.edit')}
             </button>
             <button onClick={() => setConfirm(isArchived ? 'restore' : 'archive')}
-              className="px-3 py-1.5 text-xs font-medium border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+              className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
               {isArchived ? t('common.restore') : t('common.archive')}
             </button>
             <button onClick={() => setConfirm('delete')}
@@ -296,7 +296,7 @@ export default function CandidateDetailPage() {
       </div>
 
       {/* ── 1. Personal Profile ── */}
-      <Card title={t('candidates.section_personal')} accent="bg-blue-50">
+      <Card title={t('candidates.section_personal')} accent="bg-rose-50">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4">
           <Field label={t('candidates.age')} value={candidate.age} />
           <Field label={t('candidates.date_of_birth')} value={candidate.date_of_birth} />
@@ -320,12 +320,12 @@ export default function CandidateDetailPage() {
           <>
             <Divider />
             <div>
-              <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">
+              <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
                 {t('candidates.languages')}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {candidate.languages.map((lang, i) => (
-                  <span key={i} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">
+                  <span key={i} className="px-2 py-0.5 bg-rose-50 text-rose-700 rounded-full text-xs font-medium">
                     {lang}
                   </span>
                 ))}
@@ -358,12 +358,12 @@ export default function CandidateDetailPage() {
           <>
             <Divider />
             <div>
-              <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">
+              <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
                 {t('candidates.previous_institutions')}
               </p>
               <ul className="space-y-0.5">
                 {education.previous_institutions.map((inst, i) => (
-                  <li key={i} className="text-sm text-gray-700 flex items-center gap-1.5">
+                  <li key={i} className="text-sm text-slate-700 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-purple-300 shrink-0" />
                     {inst}
                   </li>
@@ -385,31 +385,31 @@ export default function CandidateDetailPage() {
       <Card title={t('candidates.section_character')} accent="bg-green-50">
         <div className="space-y-5">
           <div>
-            <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
+            <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
               {t('candidates.character_traits')}
             </p>
-            <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">
-              {candidate.character_traits || <span className="text-gray-300">—</span>}
+            <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
+              {candidate.character_traits || <span className="text-slate-300">—</span>}
             </p>
           </div>
 
           {candidate.hobbies_aspirations && (
             <div>
-              <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
+              <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
                 {t('candidates.hobbies_aspirations')}
               </p>
-              <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">
+              <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
                 {candidate.hobbies_aspirations}
               </p>
             </div>
           )}
 
           <div>
-            <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
+            <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
               {t('candidates.preferences')}
             </p>
-            <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">
-              {candidate.preferences || <span className="text-gray-300">—</span>}
+            <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
+              {candidate.preferences || <span className="text-slate-300">—</span>}
             </p>
           </div>
         </div>
@@ -454,9 +454,9 @@ export default function CandidateDetailPage() {
 
         {/* Siblings */}
         <div className="mb-3">
-          <h3 className="text-xs font-bold text-gray-500 mb-2">
+          <h3 className="text-xs font-bold text-slate-500 mb-2">
             {t('candidates.section_siblings')} ·{' '}
-            <span className="font-normal text-gray-400">
+            <span className="font-normal text-slate-400">
               {t('candidates.sibling_brothers', { count: family.num_brothers })},{' '}
               {t('candidates.sibling_sisters', { count: family.num_sisters })}
             </span>
@@ -483,12 +483,12 @@ export default function CandidateDetailPage() {
       {/* ── 6. Notes ── */}
       {candidate.notes && (
         <Card title={t('candidates.section_notes')}>
-          <p className="text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">{candidate.notes}</p>
+          <p className="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed">{candidate.notes}</p>
         </Card>
       )}
 
       {/* ── Meta ── */}
-      <p className="text-xs text-gray-400 text-right">
+      <p className="text-xs text-slate-400 text-right">
         Created {new Date(candidate.created_at).toLocaleDateString()} ·{' '}
         Updated {new Date(candidate.updated_at).toLocaleDateString()}
       </p>
