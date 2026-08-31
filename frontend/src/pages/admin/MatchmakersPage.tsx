@@ -18,9 +18,10 @@ const PAGE_SIZE = 20
 // ─── Role badge ───────────────────────────────────────────────────────────────
 
 function RoleBadge({ role }: { role: MatchmakerRole }) {
+  const { t } = useTranslation()
   return role === 'admin'
-    ? <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">Admin</span>
-    : <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">Matchmaker</span>
+    ? <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">{t('admin.role_admin')}</span>
+    : <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">{t('admin.role_matchmaker')}</span>
 }
 
 // ─── Modal ────────────────────────────────────────────────────────────────────

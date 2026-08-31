@@ -65,7 +65,7 @@ function GenderedPicker({
       />
       {value && (
         <div className="mt-1 px-3 py-2 bg-gray-50 rounded-lg text-xs text-gray-500">
-          Age {value.age} · {value.city} · {value.current_institution}
+          {t('candidates.age_label', { age: value.age })} · {value.city} · {value.current_institution}
           {!value.has_embeddings && (
             <span className="ml-2 text-yellow-600">{t('suggestions.no_embeddings_warning')}</span>
           )}
@@ -81,7 +81,7 @@ function GenderedPicker({
               className="px-3 py-2 text-sm cursor-pointer hover:bg-gray-50 flex items-center justify-between"
             >
               <span className="font-medium">{c.first_name} {c.last_name}</span>
-              <span className="text-xs text-gray-400">age {c.age} · {c.city}</span>
+              <span className="text-xs text-gray-400">{t('candidates.age_label', { age: c.age })} · {c.city}</span>
             </li>
           ))}
         </ul>

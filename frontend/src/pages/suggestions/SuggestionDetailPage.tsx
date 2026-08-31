@@ -34,7 +34,7 @@ function CandidateCard({ candidate }: { candidate: Candidate }) {
         <GenderBadge gender={candidate.gender} />
       </div>
       <div className="space-y-0.5 text-xs text-gray-500">
-        <p>Age {candidate.age} · {candidate.city}</p>
+        <p>{t('candidates.age_label', { age: candidate.age })} · {candidate.city}</p>
         <p>{t(`badges.community.${candidate.community}`)}</p>
         <p>{candidate.education.current_institution}</p>
       </div>

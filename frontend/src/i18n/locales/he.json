@@ -151,6 +151,7 @@
     "col_institution": "מוסד",
     "col_status": "סטטוס",
     "col_ai": "בינה מלאכותית",
+    "age_label": "גיל {{age}}",
     "ai_ready": "✓ מוכן",
     "ai_pending": "ממתין",
     "ai_ready_label": "✓ מוכן לבינה מלאכותית",
