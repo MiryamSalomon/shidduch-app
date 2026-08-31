@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { getCandidate, deleteCandidate, updateCandidate, triggerEmbed } from '../../api/candidates'
 import { CandidateStatusBadge, GenderBadge } from '../../components/Badge'
 import ConfirmDialog from '../../components/ConfirmDialog'
+import { useToast } from '../../components/Toast'
 import type { Candidate, ContactPhone, Job, Sibling } from '../../types'
 
 // ─── Layout helpers ───────────────────────────────────────────────────────────
@@ -156,6 +157,7 @@ export default function CandidateDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { t } = useTranslation()
+  const toast = useToast()
 
   const [candidate, setCandidate] = useState<Candidate | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -176,12 +178,16 @@ export default function CandidateDetailPage() {
 
   const handleArchiveToggle = async () => {
     if (!id || !candidate) return
+    const wasArchived = candidate.status === 'archived'
     setIsActing(true)
     try {
       const updated = await updateCandidate(id, {
-        status: candidate.status === 'archived' ? 'active' : 'archived',
+        status: wasArchived ? 'active' : 'archived',
       })
       setCandidate(updated)
+      toast.success(wasArchived ? t('candidates.toast_restored') : t('candidates.toast_archived'))
+    } catch {
+      toast.error(t('candidates.toast_archive_error'))
     } finally {
       setIsActing(false)
       setConfirm(null)
@@ -193,8 +199,10 @@ export default function CandidateDetailPage() {
     setIsActing(true)
     try {
       await deleteCandidate(id)
+      toast.success(t('candidates.toast_deleted'))
       navigate('/candidates', { replace: true })
     } catch {
+      toast.error(t('candidates.toast_delete_error'))
       setIsActing(false)
       setConfirm(null)
     }
@@ -207,6 +215,7 @@ export default function CandidateDetailPage() {
     try {
       const updated = await triggerEmbed(id, true)
       setCandidate(updated)
+      toast.success(t('candidates.toast_embed_success'))
     } catch {
       setEmbedError(t('candidates.embed_error'))
     } finally {

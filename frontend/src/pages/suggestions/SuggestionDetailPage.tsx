@@ -9,6 +9,7 @@ import {
   GenderBadge,
 } from '../../components/Badge'
 import ConfirmDialog from '../../components/ConfirmDialog'
+import { useToast } from '../../components/Toast'
 import { useAuth } from '../../auth/AuthContext'
 import type { Suggestion, Candidate, SuggestionStatus } from '../../types'
 
@@ -66,6 +67,7 @@ export default function SuggestionDetailPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
   const { t } = useTranslation()
+  const toast = useToast()
 
   const [suggestion, setSuggestion] = useState<Suggestion | null>(null)
   const [male, setMale] = useState<Candidate | null>(null)
@@ -112,6 +114,7 @@ export default function SuggestionDetailPage() {
       })
       setSuggestion(updated)
       setNote('')
+      toast.success(t('suggestions.toast_status_updated'))
     } catch {
       setUpdateError(t('suggestions.error_update'))
     } finally {
@@ -124,8 +127,10 @@ export default function SuggestionDetailPage() {
     setIsDeleting(true)
     try {
       await deleteSuggestion(id)
+      toast.success(t('suggestions.toast_deleted'))
       navigate('/suggestions', { replace: true })
     } catch {
+      toast.error(t('suggestions.toast_delete_error'))
       setIsDeleting(false)
       setShowDeleteConfirm(false)
     }

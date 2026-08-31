@@ -8,6 +8,7 @@
     "archive": "Archive",
     "restore": "Restore",
     "create": "Create",
+    "view": "View",
     "back_arrow": "←",
     "forward_arrow": "→",
     "required": "Required",
@@ -163,6 +164,14 @@
     "embed": "✦ Embed",
     "embed_generating": "Generating…",
     "embed_error": "Embedding failed.",
+    "toast_created": "Candidate created.",
+    "toast_updated": "Candidate updated.",
+    "toast_deleted": "Candidate deleted.",
+    "toast_delete_error": "Failed to delete candidate.",
+    "toast_archived": "Candidate archived.",
+    "toast_restored": "Candidate restored.",
+    "toast_archive_error": "Failed to update candidate status.",
+    "toast_embed_success": "Embedding generated.",
 
     "section_personal": "Personal Profile",
     "section_education": "Education & Career",
@@ -325,6 +334,10 @@
     "save_update": "Save Update",
     "saving": "Saving…",
     "error_update": "Failed to update status.",
+    "toast_status_updated": "Suggestion status updated.",
+    "toast_deleted": "Suggestion deleted.",
+    "toast_delete_error": "Failed to delete suggestion.",
+    "toast_created": "Suggestion created.",
     "history": "History",
     "confirm_delete_title": "Delete Suggestion",
     "confirm_delete_msg": "Permanently delete this suggestion? This cannot be undone.",
@@ -397,6 +410,11 @@
     "confirm_deactivate_title": "Deactivate Matchmaker",
     "confirm_deactivate_msg": "Deactivate {{name}} (@{{username}})? They will lose access immediately.",
     "error_create": "Failed to create matchmaker.",
-    "error_update": "Failed to update."
+    "error_update": "Failed to update.",
+    "toast_created": "Matchmaker created.",
+    "toast_updated": "Matchmaker updated.",
+    "toast_deactivated": "Matchmaker deactivated.",
+    "toast_reactivated": "Matchmaker reactivated.",
+    "toast_reactivate_error": "Failed to reactivate matchmaker."
   }
 }

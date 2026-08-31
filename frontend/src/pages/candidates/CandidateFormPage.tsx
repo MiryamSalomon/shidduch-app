@@ -4,6 +4,7 @@ import { useForm, useFieldArray } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { getCandidate, createCandidate, updateCandidate } from '../../api/candidates'
 import { communityKeys } from '../../components/Badge'
+import { useToast } from '../../components/Toast'
 import type { Community, CandidateStatus } from '../../types'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -178,6 +179,7 @@ export default function CandidateFormPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { t } = useTranslation()
+  const toast = useToast()
   const isEdit = Boolean(id)
 
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -379,9 +381,11 @@ export default function CandidateFormPage() {
     try {
       if (isEdit && id) {
         await updateCandidate(id, payload)
+        toast.success(t('candidates.toast_updated'))
         navigate(`/candidates/${id}`)
       } else {
         const created = await createCandidate(payload)
+        toast.success(t('candidates.toast_created'))
         navigate(`/candidates/${created.id}`)
       }
     } catch {

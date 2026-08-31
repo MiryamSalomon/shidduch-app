@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { createSuggestion } from '../../api/suggestions'
 import { listCandidates } from '../../api/candidates'
+import { useToast } from '../../components/Toast'
 import type { CandidateSummary, Gender } from '../../types'
 
 // ─── Candidate picker scoped to a gender ─────────────────────────────────────
@@ -94,6 +95,7 @@ function GenderedPicker({
 export default function SuggestionCreatePage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
+  const toast = useToast()
 
   const [male, setMale] = useState<CandidateSummary | null>(null)
   const [female, setFemale] = useState<CandidateSummary | null>(null)
@@ -114,6 +116,7 @@ export default function SuggestionCreatePage() {
         candidate_female_id: female.id,
         note: note.trim() || null,
       })
+      toast.success(t('suggestions.toast_created'))
       navigate(`/suggestions/${created.id}`)
     } catch (err: unknown) {
       const detail =

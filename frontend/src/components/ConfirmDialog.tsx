@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 interface Props {
   title: string
   message: string
@@ -10,11 +12,13 @@ interface Props {
 export default function ConfirmDialog({
   title,
   message,
-  confirmLabel = 'Confirm',
+  confirmLabel,
   onConfirm,
   onCancel,
   isLoading = false,
 }: Props) {
+  const { t } = useTranslation()
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
       {/* Backdrop */}
@@ -35,7 +39,7 @@ export default function ConfirmDialog({
             className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300
                        rounded-lg hover:bg-gray-50 disabled:opacity-50 transition-colors"
           >
-            Cancel
+            {t('confirm.cancel')}
           </button>
           <button
             onClick={onConfirm}
@@ -43,7 +47,7 @@ export default function ConfirmDialog({
             className="px-4 py-2 text-sm font-medium text-white bg-red-600
                        rounded-lg hover:bg-red-700 disabled:opacity-50 transition-colors"
           >
-            {isLoading ? 'Processing…' : confirmLabel}
+            {isLoading ? t('confirm.processing') : confirmLabel}
           </button>
         </div>
       </div>

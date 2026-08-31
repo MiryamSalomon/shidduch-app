@@ -9,6 +9,7 @@ import {
 } from '../../api/matchmakers'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import Pagination from '../../components/Pagination'
+import { useToast } from '../../components/Toast'
 import { useAuth } from '../../auth/AuthContext'
 import type { Matchmaker, MatchmakerRole } from '../../types'
 
@@ -254,6 +255,7 @@ function EditModal({
 export default function MatchmakersPage() {
   const { user } = useAuth()
   const { t } = useTranslation()
+  const toast = useToast()
 
   const [items, setItems] = useState<Matchmaker[]>([])
   const [total, setTotal] = useState(0)
@@ -290,6 +292,7 @@ export default function MatchmakersPage() {
       setItems((prev) =>
         prev.map((m) => m.id === deactivateTarget.id ? { ...m, is_active: false } : m),
       )
+      toast.success(t('admin.toast_deactivated'))
     } finally {
       setIsActing(false)
       setDeactivateTarget(null)
@@ -300,8 +303,9 @@ export default function MatchmakersPage() {
     try {
       const updated = await updateMatchmaker(m.id, { is_active: true })
       setItems((prev) => prev.map((item) => item.id === updated.id ? updated : item))
+      toast.success(t('admin.toast_reactivated'))
     } catch {
-      // Silently ignore — page refresh will show true state
+      toast.error(t('admin.toast_reactivate_error'))
     }
   }
 
@@ -424,6 +428,7 @@ export default function MatchmakersPage() {
             setShowCreate(false)
             setItems((prev) => [m, ...prev])
             setTotal((tt) => tt + 1)
+            toast.success(t('admin.toast_created'))
           }}
         />
       )}
@@ -434,6 +439,7 @@ export default function MatchmakersPage() {
           onUpdated={(updated) => {
             setEditTarget(null)
             setItems((prev) => prev.map((m) => m.id === updated.id ? updated : m))
+            toast.success(t('admin.toast_updated'))
           }}
         />
       )}

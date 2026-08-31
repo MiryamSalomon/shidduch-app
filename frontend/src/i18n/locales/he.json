@@ -8,6 +8,7 @@
     "archive": "ארכיון",
     "restore": "שחזר",
     "create": "צור",
+    "view": "צפייה",
     "back_arrow": "→",
     "forward_arrow": "←",
     "required": "שדה חובה",
@@ -163,6 +164,14 @@
     "embed": "✦ הטמע",
     "embed_generating": "מייצר…",
     "embed_error": "ההטמעה נכשלה.",
+    "toast_created": "המועמד/ת נוצר/ה בהצלחה.",
+    "toast_updated": "המועמד/ת עודכן/ה בהצלחה.",
+    "toast_deleted": "המועמד/ת נמחק/ה בהצלחה.",
+    "toast_delete_error": "מחיקת המועמד/ת נכשלה.",
+    "toast_archived": "המועמד/ת הועבר/ה לארכיון.",
+    "toast_restored": "המועמד/ת שוחזר/ה בהצלחה.",
+    "toast_archive_error": "עדכון סטטוס המועמד/ת נכשל.",
+    "toast_embed_success": "ההטמעה נוצרה בהצלחה.",
 
     "section_personal": "פרופיל אישי",
     "section_education": "לימודים ועיסוק",
@@ -325,6 +334,10 @@
     "save_update": "שמור עדכון",
     "saving": "שומר…",
     "error_update": "עדכון הסטטוס נכשל.",
+    "toast_status_updated": "סטטוס ההצעה עודכן.",
+    "toast_deleted": "ההצעה נמחקה.",
+    "toast_delete_error": "מחיקת ההצעה נכשלה.",
+    "toast_created": "ההצעה נוצרה בהצלחה.",
     "history": "היסטוריה",
     "confirm_delete_title": "מחק הצעה",
     "confirm_delete_msg": "למחוק לצמיתות את ההצעה הזו? לא ניתן לבטל פעולה זו.",
@@ -397,6 +410,11 @@
     "confirm_deactivate_title": "בטל פעילות שדכן/ית",
     "confirm_deactivate_msg": "לבטל את פעילות {{name}} (@{{username}})? הם יאבדו גישה מיידית.",
     "error_create": "יצירת השדכן/ית נכשלה.",
-    "error_update": "העדכון נכשל."
+    "error_update": "העדכון נכשל.",
+    "toast_created": "השדכן/ית נוצר/ה בהצלחה.",
+    "toast_updated": "השדכן/ית עודכן/ה בהצלחה.",
+    "toast_deactivated": "השדכן/ית הושבת/ה.",
+    "toast_reactivated": "השדכן/ית הופעל/ה מחדש.",
+    "toast_reactivate_error": "הפעלת השדכן/ית מחדש נכשלה."
   }
 }

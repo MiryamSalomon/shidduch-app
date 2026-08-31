@@ -230,7 +230,7 @@ export default function CandidatesPage() {
                           onClick={() => navigate(`/candidates/${c.id}`)}
                           className="text-blue-600 hover:text-blue-800 text-xs font-medium transition-colors"
                         >
-                          View {t('common.forward_arrow')}
+                          {t('common.view')} {t('common.forward_arrow')}
                         </button>
                       </td>
                     </tr>
