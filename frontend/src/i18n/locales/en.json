@@ -417,5 +417,10 @@
     "toast_deactivated": "Matchmaker deactivated.",
     "toast_reactivated": "Matchmaker reactivated.",
     "toast_reactivate_error": "Failed to reactivate matchmaker."
+  },
+  "errors": {
+    "boundary_title": "Something went wrong",
+    "boundary_message": "An unexpected error occurred. Please try again.",
+    "boundary_reload": "Back to home"
   }
 }

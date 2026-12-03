@@ -417,5 +417,10 @@
     "toast_deactivated": "השדכן/ית הושבת/ה.",
     "toast_reactivated": "השדכן/ית הופעל/ה מחדש.",
     "toast_reactivate_error": "הפעלת השדכן/ית מחדש נכשלה."
+  },
+  "errors": {
+    "boundary_title": "משהו השתבש",
+    "boundary_message": "אירעה שגיאה בלתי צפויה. נסו שוב.",
+    "boundary_reload": "חזרה לדף הבית"
   }
 }
