@@ -63,6 +63,12 @@ async def create_matchmaker(
     data["created_at"] = now
     data["updated_at"] = now
 
+    # A sparse unique index still indexes an explicit ``email: null``, so a
+    # second account without an email would raise DuplicateKeyError. Omit the
+    # field entirely when no email was given.
+    if not data.get("email"):
+        data.pop("email", None)
+
     # Set defaults for security fields if not provided.
     data.setdefault("is_active", True)
     data.setdefault("failed_attempts", 0)

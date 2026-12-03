@@ -87,7 +87,7 @@ _MATCHMAKER_INDEXES = [
         [("email", ASCENDING)],
         name="idx_email",
         unique=True,
-        sparse=True,  # Sparse so that null emails don't conflict.
+        sparse=True,  # Accounts without an email omit the field (never store null).
     ),
 ]
 
@@ -140,7 +140,6 @@ async def create_admin(db, settings) -> None:
     admin_doc = {
         "username": "admin",
         "display_name": "System Administrator",
-        "email": None,
         "password_hash": hash_password(settings.seed_admin_password),
         "role": "admin",
         "is_active": True,
