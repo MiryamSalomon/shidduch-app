@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export const inputCls =
   'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
@@ -52,12 +53,13 @@ export function AddBtn({ onClick, label }: { onClick: () => void; label: string 
 }
 
 export function RemoveBtn({ onClick }: { onClick: () => void }) {
+  const { t } = useTranslation()
   return (
     <button
       type="button"
       onClick={onClick}
       className="text-gray-300 hover:text-red-500 transition-colors px-1 flex-shrink-0 leading-none text-base"
-      title="Remove"
+      title={t('common.remove')}
     >
       ✕
     </button>

@@ -22,12 +22,12 @@ export default function PersonalSection({ form, isEdit }: Props) {
       {/* Name */}
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
-          <Label required>First Name</Label>
+          <Label required>{t('candidates.form_first_name')}</Label>
           <input {...register('first_name', { required: t('common.required') })} className={inputCls} />
           <ErrorMsg msg={errors.first_name?.message} />
         </div>
         <div>
-          <Label required>Last Name</Label>
+          <Label required>{t('candidates.form_last_name')}</Label>
           <input {...register('last_name', { required: t('common.required') })} className={inputCls} />
           <ErrorMsg msg={errors.last_name?.message} />
         </div>
@@ -180,12 +180,12 @@ export default function PersonalSection({ form, isEdit }: Props) {
               <input
                 {...register(`languages.${i}.value`)}
                 className={inputCls}
-                placeholder="e.g. Hebrew, English, Yiddish"
+                placeholder={t('candidates.form_language_placeholder')}
               />
               <RemoveBtn onClick={() => removeLang(i)} />
             </div>
           ))}
-          <AddBtn onClick={() => addLang({ value: '' })} label="+ Add language" />
+          <AddBtn onClick={() => addLang({ value: '' })} label={t('candidates.form_add_language')} />
         </div>
       </div>
 
