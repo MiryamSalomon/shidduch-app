@@ -208,6 +208,9 @@ class SuggestionOut(BaseModel):
     id: str
     candidate_male_id: str
     candidate_female_id: str
+    # Display names, filled only by endpoints that look them up (e.g. match-run).
+    candidate_male_name: str | None = None
+    candidate_female_name: str | None = None
     pair_key: str
     source: SuggestionSource
     status: SuggestionStatus

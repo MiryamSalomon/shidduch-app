@@ -71,8 +71,9 @@ function CandidatePicker({
             >
               <span className="font-medium">{c.first_name} {c.last_name}</span>
               <span className="text-xs text-gray-400">
-                {c.gender === 'male' ? 'M' : 'F'} · age {c.age} · {c.city}
-                {!c.has_embeddings && ' · ⚠ no embeddings'}
+                {t(c.gender === 'male' ? 'candidates.form_gender_male' : 'candidates.form_gender_female')}
+                {' · '}{t('candidates.age_label', { age: c.age })} · {c.city}
+                {!c.has_embeddings && ` · ${t('suggestions.no_embeddings_warning')}`}
               </span>
             </li>
           ))}
@@ -96,6 +97,7 @@ function ResultRow({
   const navigate = useNavigate()
   const { t, i18n } = useTranslation()
   const otherId = isInputMale ? suggestion.candidate_female_id : suggestion.candidate_male_id
+  const otherName = isInputMale ? suggestion.candidate_female_name : suggestion.candidate_male_name
   // Show the explanation in the UI language, falling back to the other one.
   const explanation = i18n.language === 'he'
     ? (suggestion.rerank_explanation_he ?? suggestion.rerank_explanation_en)
@@ -104,13 +106,13 @@ function ResultRow({
   return (
     <tr className="hover:bg-gray-50 transition-colors">
       <td className="px-4 py-3 text-gray-400 font-mono text-xs">#{rank}</td>
-      <td className="px-4 py-3 font-mono text-xs text-gray-500">
+      <td className="px-4 py-3 text-sm font-medium text-gray-700">
         <button
           onClick={() => navigate(`/candidates/${otherId}`)}
           className="hover:text-blue-600 hover:underline"
           title={otherId}
         >
-          {otherId.slice(0, 12)}…
+          {otherName ?? `${otherId.slice(0, 12)}…`}
         </button>
       </td>
       <td className="px-4 py-3">

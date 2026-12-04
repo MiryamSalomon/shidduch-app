@@ -90,11 +90,17 @@ class MatchRunResponse(BaseModel):
 # Helper
 # ---------------------------------------------------------------------------
 
-def _suggestion_to_out(s: SuggestionInDB) -> SuggestionOut:
+def _suggestion_to_out(
+    s: SuggestionInDB,
+    names: dict | None = None,
+) -> SuggestionOut:
+    names = names or {}
     return SuggestionOut(
         id=str(s.id),
         candidate_male_id=str(s.candidate_male_id),
         candidate_female_id=str(s.candidate_female_id),
+        candidate_male_name=names.get(s.candidate_male_id),
+        candidate_female_name=names.get(s.candidate_female_id),
         pair_key=s.pair_key,
         source=s.source,
         status=s.status,
@@ -217,8 +223,15 @@ async def run_match(
             detail=str(exc),
         )
 
+    # One query for all display names, so the UI can show people, not ids.
+    ids = list(
+        {s.candidate_male_id for s in suggestions}
+        | {s.candidate_female_id for s in suggestions}
+    )
+    names = await candidate_repo.get_names_by_ids(db, ids)
+
     return MatchRunResponse(
         candidate_id=body.candidate_id,
         total=len(suggestions),
-        suggestions=[_suggestion_to_out(s) for s in suggestions],
+        suggestions=[_suggestion_to_out(s, names) for s in suggestions],
     )
