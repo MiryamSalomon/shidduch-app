@@ -194,6 +194,34 @@ async def get_candidate_by_id(
     return CandidateInDB(**doc)
 
 
+async def get_names_by_ids(
+    db: AsyncIOMotorDatabase,
+    ids: list[ObjectId],
+) -> dict[ObjectId, str]:
+    """
+    Fetch display names for many candidates with a single query.
+
+    Only ``first_name`` and ``last_name`` are read, so embeddings and other
+    large fields are never loaded. Missing ids are simply absent from the
+    returned dict.
+
+    Args:
+        db: The Motor database handle.
+        ids: Candidate ObjectIds to look up.
+
+    Returns:
+        Mapping of ObjectId to ``"First Last"``.
+    """
+    cursor = db["candidates"].find(
+        {"_id": {"$in": ids}},
+        {"first_name": 1, "last_name": 1},
+    )
+    return {
+        doc["_id"]: f'{doc.get("first_name", "")} {doc.get("last_name", "")}'.strip()
+        async for doc in cursor
+    }
+
+
 # =============================================================================
 # Read — List (Paginated + Filtered)
 # =============================================================================
