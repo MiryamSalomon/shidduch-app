@@ -362,7 +362,7 @@
   },
   "matchRun": {
     "title": "AI Match Run",
-    "subtitle": "Run the vector-search + GPT reranking pipeline for a candidate. Takes 5–20 seconds.",
+    "subtitle": "Run the vector-search + AI reranking pipeline for a candidate. Takes 5–20 seconds.",
     "candidate_label": "Candidate",
     "search_placeholder": "Search candidate by name…",
     "top_n_label": "Top N (GPT rerank limit): {{value}}",
@@ -375,7 +375,7 @@
     "no_results": "No candidates above the cosine threshold. Try lowering Min Score.",
     "col_rank": "#",
     "col_candidate": "Candidate ID",
-    "col_gpt": "GPT /10",
+    "col_gpt": "AI score /10",
     "col_cosine": "Cosine",
     "col_explanation": "Explanation",
     "col_status": "Status",

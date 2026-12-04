@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { runMatch } from '../api/matchRun'
-import { listCandidates } from '../api/candidates'
+import { getCandidate, listCandidates } from '../api/candidates'
 import { SuggestionStatusBadge } from '../components/Badge'
 import type { Suggestion, CandidateSummary } from '../types'
 
@@ -10,14 +10,21 @@ import type { Suggestion, CandidateSummary } from '../types'
 
 function CandidatePicker({
   onChange,
+  initialQuery = '',
 }: {
   onChange: (id: string, name: string) => void
+  initialQuery?: string
 }) {
   const { t } = useTranslation()
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(initialQuery)
   const [results, setResults] = useState<CandidateSummary[]>([])
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+
+  // The name of a candidate pre-selected via the URL arrives after mount.
+  useEffect(() => {
+    if (initialQuery) setQuery(initialQuery)
+  }, [initialQuery])
 
   useEffect(() => {
     if (!query || query.length < 2) { setResults([]); return }
@@ -87,8 +94,12 @@ function ResultRow({
   isInputMale: boolean
 }) {
   const navigate = useNavigate()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const otherId = isInputMale ? suggestion.candidate_female_id : suggestion.candidate_male_id
+  // Show the explanation in the UI language, falling back to the other one.
+  const explanation = i18n.language === 'he'
+    ? (suggestion.rerank_explanation_he ?? suggestion.rerank_explanation_en)
+    : (suggestion.rerank_explanation_en ?? suggestion.rerank_explanation_he)
 
   return (
     <tr className="hover:bg-gray-50 transition-colors">
@@ -116,7 +127,7 @@ function ResultRow({
       </td>
       <td className="px-4 py-3 max-w-[280px]">
         <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">
-          {suggestion.rerank_explanation_en ?? '—'}
+          {explanation ?? '—'}
         </p>
       </td>
       <td className="px-4 py-3"><SuggestionStatusBadge status={suggestion.status} /></td>
@@ -140,6 +151,16 @@ export default function MatchRunPage() {
   const { t } = useTranslation()
 
   const [candidateId, setCandidateId] = useState(searchParams.get('candidate') ?? '')
+  const [initialName, setInitialName] = useState('')
+
+  // Arrived from a candidate page (?candidate=<id>): show who is pre-selected.
+  useEffect(() => {
+    const preselected = searchParams.get('candidate')
+    if (!preselected) return
+    getCandidate(preselected)
+      .then((c) => setInitialName(`${c.first_name} ${c.last_name}`))
+      .catch(() => {})
+  }, [searchParams])
   const [isInputMale, setIsInputMale] = useState(true)
   const [topN, setTopN] = useState(20)
   const [minScore, setMinScore] = useState(0.3)
@@ -189,11 +210,9 @@ export default function MatchRunPage() {
               {t('matchRun.candidate_label')} <span className="text-red-500">*</span>
             </label>
             <CandidatePicker
+              initialQuery={initialName}
               onChange={(id) => setCandidateId(id)}
             />
-            {candidateId && (
-              <p className="mt-1 text-xs text-gray-400 font-mono">{candidateId}</p>
-            )}
           </div>
 
           <div>
