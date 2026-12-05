@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
 import { login as apiLogin, register as apiRegister, getMe, type RegisterPayload } from '../api/auth'
 import { setToken, clearToken, getToken } from '../api/client'
+import { clearDraft } from '../utils/candidateDraft'
 import type { Matchmaker } from '../types'
 
 interface AuthContextValue {
@@ -38,12 +39,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const register = async (payload: RegisterPayload): Promise<void> => {
-    const response = await apiRegister(payload)
-    setToken(response.access_token)
-    setUser(response.matchmaker)
+    // The account must be approved by an admin first, so there is no token
+    // and no automatic login here.
+    await apiRegister(payload)
   }
 
   const logout = (): void => {
+    clearDraft() // never leave a candidate draft behind on a shared computer
     clearToken()
     setUser(null)
   }

@@ -367,7 +367,9 @@ export default function MatchmakersPage() {
                         <td className="px-4 py-3">
                           {m.is_active
                             ? <span className="text-xs text-green-600 font-medium">{t('admin.status_active')}</span>
-                            : <span className="text-xs text-gray-400">{t('admin.status_inactive')}</span>
+                            : <span className="text-xs text-gray-400">
+                                {m.last_login_at ? t('admin.status_inactive') : t('admin.status_pending')}
+                              </span>
                           }
                         </td>
                         <td className="px-4 py-3 text-xs text-gray-400">
@@ -397,7 +399,7 @@ export default function MatchmakersPage() {
                                   onClick={() => handleReactivate(m)}
                                   className="text-xs text-green-600 hover:text-green-800 font-medium transition-colors"
                                 >
-                                  {t('admin.reactivate')}
+                                  {m.last_login_at ? t('admin.reactivate') : t('admin.approve')}
                                 </button>
                               )
                             )}

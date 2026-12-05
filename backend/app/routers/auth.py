@@ -34,7 +34,7 @@ Design decisions:
 from datetime import datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.db import get_db
 from app.deps import get_current_matchmaker
@@ -73,6 +73,12 @@ class LoginRequest(BaseModel):
         min_length=1,
         description="Matchmaker login username",
     )
+
+    @field_validator("username", mode="before")
+    @classmethod
+    def _normalize_username(cls, v):
+        # Keyboards often capitalise the first letter or add a trailing space.
+        return v.strip().lower() if isinstance(v, str) else v
     password: str = Field(
         ...,
         min_length=1,
@@ -113,6 +119,16 @@ class RegisterRequest(BaseModel):
     display_name: str = Field(..., min_length=1, max_length=100)
     password: str = Field(..., min_length=8, max_length=128)
     email: str | None = Field(default=None)
+
+    @field_validator("username", mode="before")
+    @classmethod
+    def _normalize_username(cls, v):
+        return v.strip().lower() if isinstance(v, str) else v
+
+
+class RegisterResponse(BaseModel):
+    """Returned after self-registration: the account waits for admin approval."""
+    status: str = "pending_approval"
 
 
 # ---------------------------------------------------------------------------
@@ -175,13 +191,6 @@ async def login(request: Request, body: LoginRequest, db=Depends(get_db)) -> Log
                    "Try again later.",
         )
 
-    # ── Step 3: Check if account is active ──────────────────────────────
-    if not matchmaker.is_active:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Account is disabled. Contact an administrator.",
-        )
-
     # ── Step 4: Verify the password ─────────────────────────────────────
     if not verify_password(body.password, matchmaker.password_hash):
         # Increment the failure counter.
@@ -205,7 +214,16 @@ async def login(request: Request, body: LoginRequest, db=Depends(get_db)) -> Log
             detail="Invalid username or password.",
         )
 
-    # ── Step 5: Success — reset counters and issue token ────────────────
+    # ── Step 5: Check the account is approved/active ────────────────────
+    # Done only AFTER the password is verified, so that nobody can probe
+    # which usernames exist or are pending approval.
+    if not matchmaker.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Account is pending approval or disabled. Contact an administrator.",
+        )
+
+    # ── Step 6: Success — reset counters and issue token ────────────────
     now = datetime.utcnow()
     await db["matchmakers"].update_one(
         {"_id": matchmaker.id},
@@ -242,9 +260,9 @@ async def login(request: Request, body: LoginRequest, db=Depends(get_db)) -> Log
 
 @router.post(
     "/register",
-    response_model=LoginResponse,
+    response_model=RegisterResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Public self-registration — create a matchmaker account and log in",
+    summary="Public self-registration — creates an account awaiting admin approval",
     responses={
         409: {"description": "Username or email already taken"},
         429: {"description": "Rate limit exceeded"},
@@ -255,12 +273,13 @@ async def register(
     request: Request,
     body: RegisterRequest,
     db=Depends(get_db),
-) -> LoginResponse:
+) -> RegisterResponse:
     """
     Public self-registration endpoint.
 
-    Creates a new account with the ``matchmaker`` role (never admin) and
-    returns a JWT so the user is logged in immediately on success.
+    Creates a new account with the ``matchmaker`` role (never admin). The
+    account is created INACTIVE: an admin must approve it (set
+    ``is_active=true``) before the user can log in. No token is issued.
 
     Steps:
         1. Verify the username is not taken.
@@ -302,26 +321,10 @@ async def register(
     # Public registration is never admin — enforced server-side.
     data["role"] = MatchmakerRole.MATCHMAKER
 
-    matchmaker = await matchmaker_repo.create_matchmaker(db, data)
+    data["is_active"] = False  # waits for admin approval
 
-    # ── Issue JWT and return ────────────────────────────────────────────
-    token = create_access_token(matchmaker_id=str(matchmaker.id))
-
-    matchmaker_out = MatchmakerOut(
-        id=str(matchmaker.id),
-        username=matchmaker.username,
-        display_name=matchmaker.display_name,
-        email=matchmaker.email,
-        role=matchmaker.role,
-        is_active=matchmaker.is_active,
-        last_login_at=matchmaker.last_login_at,
-        created_at=matchmaker.created_at,
-    )
-
-    return LoginResponse(
-        access_token=token,
-        matchmaker=matchmaker_out,
-    )
+    await matchmaker_repo.create_matchmaker(db, data)
+    return RegisterResponse()
 
 
 @router.get(

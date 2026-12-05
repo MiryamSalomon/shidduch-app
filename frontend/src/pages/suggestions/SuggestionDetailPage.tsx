@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getSuggestion, updateSuggestionStatus, deleteSuggestion } from '../../api/suggestions'
 import { getCandidate } from '../../api/candidates'
@@ -65,6 +65,9 @@ function ScoreRow({ label, value }: { label: string; value: number | null }) {
 export default function SuggestionDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+  const location = useLocation()
+  // The list URL (with its filters/page) we came from; falls back to the plain list.
+  const backTo = (location.state as { from?: string } | null)?.from ?? '/suggestions'
   const { user } = useAuth()
   const { t } = useTranslation()
   const toast = useToast()
@@ -128,7 +131,7 @@ export default function SuggestionDetailPage() {
     try {
       await deleteSuggestion(id)
       toast.success(t('suggestions.toast_deleted'))
-      navigate('/suggestions', { replace: true })
+      navigate(backTo, { replace: true })
     } catch {
       toast.error(t('suggestions.toast_delete_error'))
       setIsDeleting(false)
@@ -155,7 +158,7 @@ export default function SuggestionDetailPage() {
       {/* Header */}
       <div className="mb-6">
         <button
-          onClick={() => navigate('/suggestions')}
+          onClick={() => navigate(backTo)}
           className="text-xs text-gray-400 hover:text-gray-600 mb-3 block transition-colors"
         >
           {t('common.back_arrow')} {t('suggestions.back')}

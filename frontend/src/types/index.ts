@@ -152,6 +152,8 @@ export interface Suggestion {
   id: string
   candidate_male_id: string
   candidate_female_id: string
+  candidate_male_name?: string | null
+  candidate_female_name?: string | null
   pair_key: string
   source: SuggestionSource
   status: SuggestionStatus

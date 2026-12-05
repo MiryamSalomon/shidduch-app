@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { listCandidates } from '../../api/candidates'
 import { CandidateStatusBadge, CommunityBadge, GenderBadge, communityKeys } from '../../components/Badge'
 import Pagination from '../../components/Pagination'
+import { useUrlListState } from '../../hooks/useUrlListState'
 import type { CandidateSummary, CandidateStatus, Community, Gender } from '../../types'
 
 const PAGE_SIZE = 20
@@ -23,25 +24,17 @@ const EMPTY_FILTERS: Filters = {
 
 export default function CandidatesPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { t } = useTranslation()
 
-  const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS)
-  const [page, setPage] = useState(1)
+  // Filters and page live in the URL so "back" from a candidate restores them.
+  const { filters, page, setFilter, setPage, clearFilters } =
+    useUrlListState<Filters>(EMPTY_FILTERS)
   const [items, setItems] = useState<CandidateSummary[]>([])
   const [total, setTotal] = useState(0)
   const [totalPages, setTotalPages] = useState(1)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-
-  const setFilter = <K extends keyof Filters>(key: K, value: Filters[K]) => {
-    setFilters((f) => ({ ...f, [key]: value }))
-    setPage(1)
-  }
-
-  const clearFilters = () => {
-    setFilters(EMPTY_FILTERS)
-    setPage(1)
-  }
 
   const hasFilters = Object.values(filters).some((v) => v !== '')
 
@@ -227,7 +220,7 @@ export default function CandidatesPage() {
                       </td>
                       <td className="px-4 py-3">
                         <button
-                          onClick={() => navigate(`/candidates/${c.id}`)}
+                          onClick={() => navigate(`/candidates/${c.id}`, { state: { from: location.pathname + location.search } })}
                           className="text-blue-600 hover:text-blue-800 text-xs font-medium transition-colors"
                         >
                           {t('common.view')} {t('common.forward_arrow')}

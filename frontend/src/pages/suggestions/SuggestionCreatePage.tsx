@@ -61,8 +61,19 @@ function GenderedPicker({
           if (!e.target.value) onChange(null)
         }}
         onFocus={() => setOpen(true)}
-        className={`w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 ${accent}`}
+        className={`w-full border border-gray-200 rounded-lg ps-3 pe-8 py-2 text-sm focus:outline-none focus:ring-2 ${accent}`}
       />
+      {value && (
+        <button
+          type="button"
+          onClick={() => { onChange(null); setQuery('') }}
+          aria-label={t('common.remove')}
+          title={t('common.remove')}
+          className="absolute end-2 top-7 text-gray-300 hover:text-red-500 transition-colors leading-none"
+        >
+          ✕
+        </button>
+      )}
       {value && (
         <div className="mt-1 px-3 py-2 bg-gray-50 rounded-lg text-xs text-gray-500">
           {t('candidates.age_label', { age: value.age })} · {value.city} · {value.current_institution}

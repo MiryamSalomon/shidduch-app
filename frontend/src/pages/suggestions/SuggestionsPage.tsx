@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { listSuggestions } from '../../api/suggestions'
 import {
@@ -7,6 +7,7 @@ import {
   SuggestionSourceBadge,
 } from '../../components/Badge'
 import Pagination from '../../components/Pagination'
+import { useUrlListState } from '../../hooks/useUrlListState'
 import type { Suggestion, SuggestionStatus, SuggestionSource } from '../../types'
 
 const PAGE_SIZE = 20
@@ -33,27 +34,19 @@ function scoreBar(score: number | null) {
 
 export default function SuggestionsPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { t } = useTranslation()
   const [searchParams] = useSearchParams()
   const candidateId = searchParams.get('candidate_id') ?? undefined
 
-  const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS)
-  const [page, setPage] = useState(1)
+  // Filters and page live in the URL so "back" from a suggestion restores them.
+  const { filters, page, setFilter, setPage, clearFilters } =
+    useUrlListState<Filters>(EMPTY_FILTERS)
   const [items, setItems] = useState<Suggestion[]>([])
   const [total, setTotal] = useState(0)
   const [totalPages, setTotalPages] = useState(1)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-
-  const setFilter = <K extends keyof Filters>(key: K, value: Filters[K]) => {
-    setFilters((f) => ({ ...f, [key]: value }))
-    setPage(1)
-  }
-
-  const clearFilters = () => {
-    setFilters(EMPTY_FILTERS)
-    setPage(1)
-  }
 
   const hasFilters = Object.values(filters).some((v) => v !== '')
 
@@ -211,7 +204,7 @@ export default function SuggestionsPage() {
                       </td>
                       <td className="px-4 py-3">
                         <button
-                          onClick={() => navigate(`/suggestions/${s.id}`)}
+                          onClick={() => navigate(`/suggestions/${s.id}`, { state: { from: location.pathname + location.search } })}
                           className="text-blue-600 hover:text-blue-800 text-xs font-medium transition-colors"
                         >
                           {t('common.view')} {t('common.forward_arrow')}

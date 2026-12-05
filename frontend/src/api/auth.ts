@@ -19,8 +19,12 @@ export async function login(username: string, password: string): Promise<LoginRe
   return data
 }
 
-export async function register(payload: RegisterPayload): Promise<LoginResponse> {
-  const { data } = await api.post<LoginResponse>('/auth/register', payload)
+export interface RegisterResponse {
+  status: string // "pending_approval" — an admin must approve before login
+}
+
+export async function register(payload: RegisterPayload): Promise<RegisterResponse> {
+  const { data } = await api.post<RegisterResponse>('/auth/register', payload)
   return data
 }
 

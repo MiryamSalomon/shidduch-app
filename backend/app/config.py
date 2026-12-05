@@ -61,6 +61,8 @@ class Settings(BaseSettings):
     # ── Rate Limiting ────────────────────────────────────────────────────
     rate_limit_login: str = "10/minute"
     rate_limit_match: str = "30/hour"
+    # Max AI match runs per matchmaker per rolling 24h (admins are exempt).
+    match_runs_per_user_per_day: int = 20
 
     # ── Seeding (development only) ───────────────────────────────────────
     seed_admin_password: str = "admin123"

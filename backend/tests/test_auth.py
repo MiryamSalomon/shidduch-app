@@ -70,6 +70,14 @@ async def test_login_inactive_account(http_client, mock_db):
         "/api/v1/auth/login",
         json={"username": "inactive", "password": "pass12345"},
     )
+    # Correct password but not approved/active -> 403 (not "invalid password").
+    assert resp.status_code == 403
+
+    # Wrong password must not reveal that the account exists or is pending.
+    resp = await http_client.post(
+        "/api/v1/auth/login",
+        json={"username": "inactive", "password": "wrong-password"},
+    )
     assert resp.status_code == 401
 
 
@@ -155,3 +163,48 @@ async def test_get_me_invalid_token(http_client):
         headers={"Authorization": "Bearer this.is.garbage"},
     )
     assert resp.status_code == 401
+
+
+# ---------------------------------------------------------------------------
+# Registration approval + username normalisation
+# ---------------------------------------------------------------------------
+
+async def test_register_requires_admin_approval(http_client, mock_db):
+    resp = await http_client.post(
+        "/api/v1/auth/register",
+        json={"username": "newuser", "display_name": "New User", "password": "password123"},
+    )
+    assert resp.status_code == 201
+    assert resp.json() == {"status": "pending_approval"}  # no token issued
+
+    doc = await mock_db["matchmakers"].find_one({"username": "newuser"})
+    assert doc["is_active"] is False
+
+    # Cannot log in until approved.
+    login = await http_client.post(
+        "/api/v1/auth/login", json={"username": "newuser", "password": "password123"}
+    )
+    assert login.status_code == 403
+
+    # After an admin approves, login works.
+    await mock_db["matchmakers"].update_one({"username": "newuser"}, {"$set": {"is_active": True}})
+    login = await http_client.post(
+        "/api/v1/auth/login", json={"username": "newuser", "password": "password123"}
+    )
+    assert login.status_code == 200
+
+
+async def test_username_is_trimmed_and_case_insensitive(http_client, mock_db):
+    resp = await http_client.post(
+        "/api/v1/auth/register",
+        json={"username": "  Mixed@Gmail.com ", "display_name": "Mixed", "password": "password123"},
+    )
+    assert resp.status_code == 201
+    doc = await mock_db["matchmakers"].find_one({"username": "mixed@gmail.com"})
+    assert doc is not None
+    await mock_db["matchmakers"].update_one({"_id": doc["_id"]}, {"$set": {"is_active": True}})
+
+    login = await http_client.post(
+        "/api/v1/auth/login", json={"username": "MIXED@gmail.com ", "password": "password123"}
+    )
+    assert login.status_code == 200
