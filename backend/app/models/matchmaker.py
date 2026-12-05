@@ -19,7 +19,7 @@ even if a developer accidentally returns the wrong model type.
 
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.models.common import MatchmakerRole, MongoBaseModel
 
@@ -47,6 +47,11 @@ class MatchmakerCreate(BaseModel):
         max_length=50,
         description="Unique login username",
     )
+
+    @field_validator("username", mode="before")
+    @classmethod
+    def _normalize_username(cls, v):
+        return v.strip().lower() if isinstance(v, str) else v
     display_name: str = Field(
         ...,
         min_length=1,

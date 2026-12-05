@@ -21,14 +21,19 @@ Design decisions:
       standard rate limits.
 """
 
+from datetime import datetime, timedelta
+
+from bson import ObjectId
 from bson.errors import InvalidId
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from pydantic import BaseModel, Field
 
+from app.config import get_settings
 from app.db import get_db
 from app.deps import get_current_matchmaker
 from app.limiter import limiter
+from app.models.common import MatchmakerRole
 from app.models.matchmaker import MatchmakerInDB
 from app.models.suggestion import SuggestionInDB, SuggestionOut
 from app.repositories import candidate_repo
@@ -202,6 +207,22 @@ async def run_match(
             ),
         )
 
+    # ── Per-matchmaker daily quota (admins are exempt) ───────────────────
+    settings = get_settings()
+    if current_user.role != MatchmakerRole.ADMIN:
+        since = datetime.utcnow() - timedelta(days=1)
+        used = await db["match_runs"].count_documents(
+            {"matchmaker_id": current_user.id, "at": {"$gte": since}}
+        )
+        if used >= settings.match_runs_per_user_per_day:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail=(
+                    "Daily AI match-run limit reached "
+                    f"({settings.match_runs_per_user_per_day} per 24h). Try again later."
+                ),
+            )
+
     # ── Run the pipeline ────────────────────────────────────────────────
     try:
         suggestions = await matcher.run_match(
@@ -222,6 +243,11 @@ async def run_match(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=str(exc),
         )
+
+    # Count this run against the user's daily quota (only on success).
+    await db["match_runs"].insert_one(
+        {"matchmaker_id": current_user.id, "at": datetime.utcnow()}
+    )
 
     # One query for all display names, so the UI can show people, not ids.
     ids = list(

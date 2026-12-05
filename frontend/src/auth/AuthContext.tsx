@@ -38,9 +38,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const register = async (payload: RegisterPayload): Promise<void> => {
-    const response = await apiRegister(payload)
-    setToken(response.access_token)
-    setUser(response.matchmaker)
+    // The account must be approved by an admin first, so there is no token
+    // and no automatic login here.
+    await apiRegister(payload)
   }
 
   const logout = (): void => {

@@ -71,3 +71,46 @@ async def test_suggestion_endpoints_leave_names_empty(
     body = created.json()
     assert body.get("candidate_male_name") is None
     assert body.get("candidate_female_name") is None
+
+
+async def test_match_run_daily_quota(http_client, matchmaker_headers, matchmaker_user, mock_db):
+    from datetime import datetime
+
+    male_id = await _create_candidate(http_client, matchmaker_headers, VALID_MALE_PAYLOAD)
+    await mock_db["candidates"].update_one(
+        {"_id": ObjectId(male_id)},
+        {"$set": {"preferences_embedding": [0.1, 0.2, 0.3]}},
+    )
+    # Pretend the user already used the whole daily quota.
+    from app.config import get_settings
+    limit = get_settings().match_runs_per_user_per_day
+    await mock_db["match_runs"].insert_many(
+        [{"matchmaker_id": ObjectId(matchmaker_user["id"]), "at": datetime.utcnow()} for _ in range(limit)]
+    )
+
+    with patch("app.routers.match_run.matcher.run_match", new=AsyncMock(return_value=[])):
+        resp = await http_client.post(
+            "/api/v1/match-run", json={"candidate_id": male_id}, headers=matchmaker_headers
+        )
+    assert resp.status_code == 429
+
+
+async def test_match_run_quota_exempts_admin(http_client, admin_headers, admin_user, mock_db):
+    from datetime import datetime
+
+    male_id = await _create_candidate(http_client, admin_headers, VALID_MALE_PAYLOAD)
+    await mock_db["candidates"].update_one(
+        {"_id": ObjectId(male_id)},
+        {"$set": {"preferences_embedding": [0.1, 0.2, 0.3]}},
+    )
+    from app.config import get_settings
+    limit = get_settings().match_runs_per_user_per_day
+    await mock_db["match_runs"].insert_many(
+        [{"matchmaker_id": ObjectId(admin_user["id"]), "at": datetime.utcnow()} for _ in range(limit)]
+    )
+
+    with patch("app.routers.match_run.matcher.run_match", new=AsyncMock(return_value=[])):
+        resp = await http_client.post(
+            "/api/v1/match-run", json={"candidate_id": male_id}, headers=admin_headers
+        )
+    assert resp.status_code == 200

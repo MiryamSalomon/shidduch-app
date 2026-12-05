@@ -19,6 +19,7 @@ function errorMessage(err: unknown, t: (key: string) => string): string {
   if (axios.isAxiosError(err)) {
     const status = err.response?.status
     if (status === 401) return t('auth.error_401')
+    if (status === 403) return t('auth.error_403')
     if (status === 423) return t('auth.error_423')
     if (status === 429) return t('auth.error_429')
   }
@@ -32,6 +33,7 @@ export default function LoginPage() {
   const { t } = useTranslation()
   const [serverError, setServerError] = useState<string | null>(null)
 
+  const justRegistered = Boolean((location.state as { registered?: boolean } | null)?.registered)
   const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname ?? '/candidates'
 
   const {
@@ -208,6 +210,13 @@ export default function LoginPage() {
                   </p>
                 )}
               </div>
+
+              {/* Shown right after registering: the account awaits admin approval */}
+              {justRegistered && !serverError && (
+                <div className="bg-emerald-50 border border-emerald-100 rounded-lg px-4 py-3">
+                  <p className="text-sm text-emerald-800">{t('auth.registered_pending')}</p>
+                </div>
+              )}
 
               {/* Server error */}
               {serverError && (

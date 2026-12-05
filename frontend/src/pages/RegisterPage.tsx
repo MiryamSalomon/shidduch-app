@@ -69,7 +69,7 @@ export default function RegisterPage() {
         password: data.password,
         email: data.email && data.email.length > 0 ? data.email : null,
       })
-      navigate('/candidates', { replace: true })
+      navigate('/login', { replace: true, state: { registered: true } })
     } catch (err) {
       setServerError(errorMessage(err, t))
     }
