@@ -1,12 +1,14 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../auth/AuthContext'
 import LanguageSwitcher from './LanguageSwitcher'
 
-function SidebarLink({ to, label }: { to: string; label: string }) {
+function SidebarLink({ to, label, onNavigate }: { to: string; label: string; onNavigate: () => void }) {
   return (
     <NavLink
       to={to}
+      onClick={onNavigate}
       className={({ isActive }) =>
         `block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
           isActive
@@ -23,6 +25,9 @@ function SidebarLink({ to, label }: { to: string; label: string }) {
 export default function Layout() {
   const { user, logout } = useAuth()
   const { t } = useTranslation()
+  // Mobile only: whether the slide-in menu is open.
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = () => setMenuOpen(false)
 
   const NAV = [
     { to: '/candidates', label: t('nav.candidates') },
@@ -37,8 +42,18 @@ export default function Layout() {
   return (
     <div className="flex h-screen bg-slate-50 overflow-hidden">
 
-      {/* Sidebar */}
-      <aside className="w-56 shrink-0 bg-white border-r border-slate-100 flex flex-col">
+      {/* Dark backdrop behind the mobile menu; tap to close */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-20 bg-black/30 md:hidden" onClick={closeMenu} />
+      )}
+
+      {/* Sidebar: always visible from md up, slide-in menu on small screens.
+          start-0 / border-e are logical, so they flip correctly in RTL. */}
+      <aside
+        className={`w-56 shrink-0 bg-white border-e border-slate-100 flex flex-col
+          fixed inset-y-0 start-0 z-30 transition-transform md:static md:translate-x-0 md:rtl:translate-x-0
+          ${menuOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full'}`}
+      >
 
         {/* Brand */}
         <div className="px-4 py-4 border-b border-slate-100 flex items-center gap-2.5">
@@ -56,7 +71,7 @@ export default function Layout() {
         {/* Nav */}
         <nav className="flex-1 px-3 py-3 space-y-0.5 overflow-y-auto">
           {NAV.map((link) => (
-            <SidebarLink key={link.to} {...link} />
+            <SidebarLink key={link.to} {...link} onNavigate={closeMenu} />
           ))}
 
           {user?.role === 'admin' && (
@@ -67,7 +82,7 @@ export default function Layout() {
                 </p>
               </div>
               {ADMIN_NAV.map((link) => (
-                <SidebarLink key={link.to} {...link} />
+                <SidebarLink key={link.to} {...link} onNavigate={closeMenu} />
               ))}
             </>
           )}
@@ -99,10 +114,23 @@ export default function Layout() {
 
       </aside>
 
-      {/* Page content */}
-      <main className="flex-1 overflow-y-auto">
-        <Outlet />
-      </main>
+      {/* Page content (with a top bar holding the menu button on small screens) */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <div className="md:hidden flex items-center gap-3 px-4 py-3 bg-white border-b border-slate-100">
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label={t('nav.menu')}
+            className="text-xl leading-none text-slate-600"
+          >
+            ☰
+          </button>
+          <span className="text-sm font-bold text-slate-900">{t('nav.brand')}</span>
+        </div>
+        <main className="flex-1 overflow-y-auto">
+          <Outlet />
+        </main>
+      </div>
 
     </div>
   )

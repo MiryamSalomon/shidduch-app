@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getCandidate, deleteCandidate, updateCandidate, triggerEmbed } from '../../api/candidates'
 import { CandidateStatusBadge, GenderBadge } from '../../components/Badge'
@@ -156,6 +156,9 @@ type ConfirmKind = 'archive' | 'restore' | 'delete'
 export default function CandidateDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+  const location = useLocation()
+  // The list URL (with its filters/page) we came from; falls back to the plain list.
+  const backTo = (location.state as { from?: string } | null)?.from ?? '/candidates'
   const { t } = useTranslation()
   const toast = useToast()
 
@@ -200,7 +203,7 @@ export default function CandidateDetailPage() {
     try {
       await deleteCandidate(id)
       toast.success(t('candidates.toast_deleted'))
-      navigate('/candidates', { replace: true })
+      navigate(backTo, { replace: true })
     } catch {
       toast.error(t('candidates.toast_delete_error'))
       setIsActing(false)
@@ -245,7 +248,7 @@ export default function CandidateDetailPage() {
       {/* ── Top header ── */}
       <div>
         <button
-          onClick={() => navigate('/candidates')}
+          onClick={() => navigate(backTo)}
           className="text-xs text-gray-400 hover:text-gray-600 mb-3 transition-colors block"
         >
           {t('common.back_arrow')} {t('candidates.back')}
