@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
 import { login as apiLogin, register as apiRegister, getMe, type RegisterPayload } from '../api/auth'
 import { setToken, clearToken, getToken } from '../api/client'
+import { clearDraft } from '../utils/candidateDraft'
 import type { Matchmaker } from '../types'
 
 interface AuthContextValue {
@@ -44,6 +45,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const logout = (): void => {
+    clearDraft() // never leave a candidate draft behind on a shared computer
     clearToken()
     setUser(null)
   }
